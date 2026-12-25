@@ -1,0 +1,145 @@
+{
+  "paired_bootstrap_vs_cns": {
+    "LogisticRegression": {
+      "roc_auc_diff_cns_minus_base": {
+        "mean_diff": 8.098058353041615e-05,
+        "ci_low": 1.7879527229491828e-05,
+        "ci_high": 0.00017125932110127192,
+        "p_value_two_sided": 0.025
+      },
+      "brier_diff_cns_minus_base": {
+        "mean_diff": -0.0004477879882324487,
+        "ci_low": -0.0008721820660866797,
+        "ci_high": -3.2663613092154446e-05,
+        "p_value_two_sided": 0.03
+      }
+    },
+    "RandomForest": {
+      "roc_auc_diff_cns_minus_base": {
+        "mean_diff": 5.976614113447159e-05,
+        "ci_low": -6.122208264974782e-06,
+        "ci_high": 0.0001310797270920981,
+        "p_value_two_sided": 0.09
+      },
+      "brier_diff_cns_minus_base": {
+        "mean_diff": -0.00032711249244919536,
+        "ci_low": -0.0007427079683554412,
+        "ci_high": 0.00010408490676604608,
+        "p_value_two_sided": 0.125
+      }
+    },
+    "XGBoost": {
+      "roc_auc_diff_cns_minus_base": {
+        "mean_diff": -7.967308361270658e-05,
+        "ci_low": -0.00012058319049650657,
+        "ci_high": -3.5749195880968604e-05,
+        "p_value_two_sided": 0.0
+      },
+      "brier_diff_cns_minus_base": {
+        "mean_diff": 0.0015144966065417974,
+        "ci_low": 0.001014901918824762,
+        "ci_high": 0.001985261164372787,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "LightGBM": {
+      "roc_auc_diff_cns_minus_base": {
+        "mean_diff": -7.999570235165787e-05,
+        "ci_low": -0.00012341929170338605,
+        "ci_high": -3.8101514849603454e-05,
+        "p_value_two_sided": 0.0
+      },
+      "brier_diff_cns_minus_base": {
+        "mean_diff": 0.0014836938514461622,
+        "ci_low": 0.0009479208688573422,
+        "ci_high": 0.001963571780769278,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "LSTM": {
+      "roc_auc_diff_cns_minus_base": {
+        "mean_diff": 0.000363935736504164,
+        "ci_low": 0.0002751954798469208,
+        "ci_high": 0.0004549693572834217,
+        "p_value_two_sided": 0.0
+      },
+      "brier_diff_cns_minus_base": {
+        "mean_diff": -0.00276254209689796,
+        "ci_low": -0.003226654906757176,
+        "ci_high": -0.0023475014604628086,
+        "p_value_two_sided": 0.0
+      }
+    },
+    "StaticGAT_GNN": {
+      "roc_auc_diff_cns_minus_base": {
+        "mean_diff": -9.118515251184956e-06,
+        "ci_low": -3.246414142058507e-05,
+        "ci_high": 1.1160437854962328e-05,
+        "p_value_two_sided": 0.415
+      },
+      "brier_diff_cns_minus_base": {
+        "mean_diff": 0.000143228555098176,
+        "ci_low": -0.00011232274118810892,
+        "ci_high": 0.00037806752370670436,
+        "p_value_two_sided": 0.225
+      }
+    },
+    "GraphSAGE_TGNN": {
+      "roc_auc_diff_cns_minus_base": {
+        "mean_diff": -2.7214541628595157e-06,
+        "ci_low": -2.390123495846774e-05,
+        "ci_high": 1.834382044678673e-05,
+        "p_value_two_sided": 0.795
+      },
+      "brier_diff_cns_minus_base": {
+        "mean_diff": 7.953893393278122e-05,
+        "ci_low": -8.965244051069021e-05,
+        "ci_high": 0.0002490213024429976,
+        "p_value_two_sided": 0.355
+      }
+    }
+  },
+  "scenario_brier_friedman": {
+    "statistic": 40.476190476190425,
+    "p_value": 1.020348922140578e-06,
+    "k_models": 8,
+    "n_blocks": 14
+  },
+  "wilcoxon_vs_cns": {
+    "LogisticRegression": {
+      "statistic": 40.0,
+      "p_value": 0.463134765625,
+      "holm_adjusted_p": 1.0
+    },
+    "RandomForest": {
+      "statistic": 44.0,
+      "p_value": 0.625732421875,
+      "holm_adjusted_p": 1.0
+    },
+    "XGBoost": {
+      "statistic": 16.0,
+      "p_value": 0.020263671875,
+      "holm_adjusted_p": 0.101318359375
+    },
+    "LightGBM": {
+      "statistic": 15.0,
+      "p_value": 0.0166015625,
+      "holm_adjusted_p": 0.099609375
+    },
+    "LSTM": {
+      "statistic": 10.0,
+      "p_value": 0.0052490234375,
+      "holm_adjusted_p": 0.0367431640625
+    },
+    "StaticGAT_GNN": {
+      "statistic": 38.0,
+      "p_value": 0.3909912109375,
+      "holm_adjusted_p": 1.0
+    },
+    "GraphSAGE_TGNN": {
+      "statistic": 41.0,
+      "p_value": 0.5015869140625,
+      "holm_adjusted_p": 1.0
+    }
+  }
+}

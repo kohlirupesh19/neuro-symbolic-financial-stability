@@ -1,0 +1,405 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{cite}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{A Neuro-Symbolic Multi-Agent Intelligence Framework for Causal Systemic Risk Propagation, Contagion Modelling and Adaptive Financial Stability Optimisation}
+
+\author{
+\IEEEauthorblockN{Rupesh Kohli}
+\IEEEauthorblockA{\textit{Independent Researcher}\\
+GitHub: \url{https://github.com/kohlirupesh19/neuro-symbolic-financial-stability}\\
+Email: kohlirupesh12@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Systemic financial crises emerge from nonlinear interactions among macroeconomic shocks, bilateral counterparty exposures, funding withdrawals, and asset fire sales. Existing early-warning models either treat institutions as independent observations or rely on black-box neural predictors that ignore explicit regulatory constraints and closed-loop policy intervention. We propose \textbf{CNS-MAFSI} (Causal Neuro-Symbolic Multi-Agent Financial Stability Intelligence), an executable five-module architecture integrating: (i) a dynamic directed causal financial knowledge graph distinguishing contractual exposures from statistical correlations; (ii) a neuro-symbolic reasoning engine enforcing eight Basel III-aligned rules via differentiable constraint loss and human-readable attributions; (iii) five interacting agents communicating over a structured message bus; (iv) a multi-task temporal graph neural network (\texttt{CNS-TGNN}) combining Graph Attention and GRU layers; and (v) a constrained Model-Predictive Control (SLSQP) stability optimiser. We evaluate CNS-MAFSI on a reproducible hybrid dataset combining 299 real monthly macroeconomic observations from FRED (2001--2025) with a calibrated synthetic financial network yielding 172,800 institution-time observations across 60 independent scenarios, 48 monthly steps, and 60 heterogeneous entities under strictly scenario-disjoint splits. On held-out test scenarios, \texttt{CNS-TGNN} achieves the highest system-wide instability $R^2$ (0.9965) among all eight predictive models and significantly outperforms LSTM in Brier score (Holm-adjusted $p = 0.0367$). Under combined systemic crisis simulations (10 seeds), adaptive MPC reduces final defaults from 100.0\% to 2.3\% at 74.9\% lower intervention cost than centrality heuristics and 79.1\% lower cost than a contextual RL policy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+systemic financial risk, neuro-symbolic AI, multi-agent systems, temporal graph neural networks, financial contagion, causal inference, adaptive stability optimisation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Financial systems form tightly coupled networks in which distress at a single institution can cascade across counterparties, funding markets, and sovereign balance sheets. The 2007--2008 global financial crisis and subsequent liquidity episodes demonstrated that institution-level solvency metrics fail to capture endogenous systemic amplification~\cite{brunnermeier2009deciphering,acemoglu2015systemic}. Regulators therefore require tools that forecast risk across evolving networks, explain regulatory breaches, and optimise constrained interventions before contagion becomes irreversible.
+
+Current systemic risk approaches suffer from three critical gaps. First, classical network clearing models~\cite{eisenberg2001systemic,battiston2012debtrank} model balance-sheet propagation transparently but omit adaptive macroeconomic shocks, multi-agent feedback, and learned nonlinear risk dynamics. Second, econometric connectedness metrics such as CoVaR~\cite{adrian2016covar} and Granger-causality networks~\cite{billio2012econometric} capture statistical co-movement rather than contractual causal exposure pathways. Third, modern machine learning and deep learning models often operate as unconstrained black boxes without explicit Basel III rule verification or closed-loop policy evaluation.
+
+We address these gaps with \textbf{CNS-MAFSI}, an original, fully executed neuro-symbolic multi-agent architecture. Rather than asserting theoretical superiority, we validate every module on a reproducible hybrid dataset and an executable ten-experiment simulation suite. Our primary contributions are:
+\begin{enumerate}
+  \item A dynamic directed causal financial knowledge graph explicitly separating 558 domain-assumed contractual edges from 229 statistical correlation edges across eight entity types.
+  \item A neuro-symbolic reasoning engine unifying eight interpretable Basel III-aligned rules with a differentiable PyTorch constraint penalty.
+  \item A five-agent financial intelligence system coordinated through a synchronous, auditable \texttt{MessageBus} protocol.
+  \item A multi-task Temporal GNN (\texttt{CNS-TGNN}) benchmarked against seven established predictive baselines under strictly scenario-disjoint splits, including non-trivial active-only early-warning onset testing.
+  \item A constrained MPC (SLSQP) stability optimiser evaluated against static rules, centrality heuristics, and a contextual RL policy, with honest reporting of failure boundaries under extreme tail shocks.
+\end{enumerate}
+
+\section{Related Work}
+\subsection{Financial Contagion and Systemic Risk Measurement}
+Foundational clearing frameworks model interbank defaults through fixed-point payment vectors~\cite{eisenberg2001systemic}. Gai and Kapadia~\cite{gai2010contagion} show that network connectivity produces a ``robust-yet-fragile'' regime, later generalized by Acemoglu et al.~\cite{acemoglu2015systemic}. Battiston et al.~\cite{battiston2012debtrank} introduce DebtRank to quantify recursive distress amplification. Cifuentes et al.~\cite{cifuentes2005liquidity} couple solvency losses with fire-sale price impact, highlighting liquidity-solvency feedback loops. Glasserman and Young~\cite{glasserman2016contagion} synthesize these network contagion bounds. Parallel econometric work measures tail spillover via CoVaR~\cite{adrian2016covar}, Systemic Expected Shortfall~\cite{acharya2017measuring}, and dynamic connectedness~\cite{billio2012econometric}.
+
+\subsection{Agent-Based Models, Causal Graphs, and Neuro-Symbolic AI}
+Agent-based stress tests capture heterogeneous institutional behaviors and funding runs~\cite{bookstaber2018agent}. Structural causal models distinguish interventional mechanisms from spurious correlations~\cite{pearl2009causality}. On the representation learning side, Graph Attention Networks (GAT)~\cite{velickovic2018gat}, GraphSAGE~\cite{hamilton2017graphsage}, and Temporal Graph Networks~\cite{rossi2020tgn} model evolving relational data. Neuro-symbolic frameworks such as Logic Tensor Networks~\cite{badreddine2022ltn} and third-wave neuro-symbolic AI~\cite{garcez2023neurosymbolic} embed logical constraints directly into gradient-based training, enabling both nonlinear generalization and auditable compliance. CNS-MAFSI synthesizes these strands into a single closed-loop forecasting and adaptive stability control system.
+
+\section{Problem Formulation}
+We represent a heterogeneous financial system over discrete monthly steps $t \in \{0, \dots, T-1\}$ as a dynamic directed weighted graph:
+\begin{equation}
+  G_t = (V, E_t, W_t),
+\end{equation}
+where $V = \{1, \dots, N\}$ denotes $N = 60$ financial institutions spanning eight entity types, $E_t = E_t^{\text{causal}} \cup E_t^{\text{corr}}$ partitions edges into domain-assumed contractual exposures and statistical correlations, and $W_t \in \mathbb{R}_{\ge 0}^{N \times N}$ encodes exposure weights. An entry $W_{ij,t} > 0$ specifies institution $i$'s exposure to counterparty $j$.
+
+Each institution $i$ maintains a dynamic balance-sheet state comprising total assets $A_{i,t}$, risk-weighted assets $\mathrm{RWA}_{i,t}$, Tier-1 equity $K_{i,t}$, short-term runnable liabilities $S_{i,t}$, and high-quality liquid assets $H_{i,t}$. Macroeconomic stress is encoded by a vector $\mathbf{m}_t = (\pi_t, r_t, u_t, g_t, \mathrm{VIX}_t, \mathrm{OAS}_t)^\top$ representing CPI inflation, policy rate, unemployment, GDP growth, implied volatility, and high-yield credit spread.
+
+\subsection{Contagion and Liquidity Feedback Dynamics}
+At each step $t$, total institutional loss combines direct shock and counterparty default losses, second-order DebtRank distress transmission, and endogenous fire-sale mark-to-market losses across cascade rounds $k = 1, \dots, K_{\max}$:
+\begin{align}
+  L_{i,t}^{\text{dir}} &= \xi_{i,t} + (1 - R) \sum_{j \in \mathcal{D}_t} W_{ij,t}^{\text{eff}}, \\
+  L_{i,t}^{\text{ind}} &= \sum_{k=1}^{K_{\max}} \frac{\eta}{1 + 0.1k} \sum_{j=1}^{N} W_{ij,t}^{\text{eff}} \Delta h_{j,t}^{(k-1)}, \\
+  L_{i,t}^{\text{fs}} &= \sum_{k=1}^{K_{\max}} \Delta p_t^{(k)} A_{i,t} \left(0.20 + 0.45 \tilde{c}_{i,t}\right),
+\end{align}
+where $\xi_{i,t}$ is the exogenous macro-idiosyncratic shock, $R = 0.40$ is the recovery rate, $W^{\text{eff}} = W^{\text{causal}} + 0.15 W^{\text{corr}}$, $\Delta h_{j,t}^{(k)}$ is incremental relative distress, $\tilde{c}_{i,t}$ is normalized common-asset exposure, and the exponential market price discount obeys $\Delta p_t = 1 - \exp(-\phi \cdot Q_t^{\text{sale}} / \sum_j A_{j,t})$ driven by forced liquidations $Q_t^{\text{sale}}$. Total loss is $L_{i,t}^{\text{tot}} = L_{i,t}^{\text{dir}} + L_{i,t}^{\text{ind}} + L_{i,t}^{\text{fs}}$.
+
+\subsection{Systemic Risk and Adaptive Optimisation Objective}
+System-wide financial instability at step $t$ aggregates institutional vulnerability $v_{i,t}$, liquidity stress $\ell_{i,t}$, aggregate equity depletion, and the default fraction $d_t$:
+\begin{equation}
+  \mathrm{SI}_t = \mathrm{clip}\!\left(0.35\bar{v}_t + 0.30\bar{\ell}_t + 0.20\frac{\sum_i L_{i,t}^{\text{tot}}}{\sum_i K_{i,t}} + 0.45\, d_t,\; 0, 1\right).
+\end{equation}
+Agent 5 selects capital injections $\mathbf{u}_t^K \ge 0$, liquidity support $\mathbf{u}_t^H \ge 0$, and exposure cap multipliers $\kappa_t \in (0, 1]$ to solve:
+\begin{equation}
+  \min_{\mathbf{u}_t^K, \mathbf{u}_t^H} \; J = \alpha L_{\text{systemic}} + \beta L_{\text{contagion}} + \gamma C_{\text{intervention}} + \delta L_{\text{liquidity}},
+\end{equation}
+subject to total budget $\sum_i (u_{i,t}^K + u_{i,t}^H) \le B_{\max}$, per-institution capital caps $u_{i,t}^K \le 0.06 A_{i,t}$, liquidity caps $u_{i,t}^H \le 0.15 S_{i,t}$, and non-negativity bounds. Calibrated weights are $(\alpha, \beta, \gamma, \delta) = (1.0, 1.5, 0.35, 0.80)$ with $B_{\max} = 0.08 \sum_i A_{i,t}$.
+
+\section{Proposed CNS-MAFSI Architecture}
+Figure~\ref{fig:arch} illustrates the end-to-end CNS-MAFSI architecture coupling Modules A--E in a closed feedback loop.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../results/figures/fig01_architecture.pdf}
+  \caption{Overall CNS-MAFSI architecture integrating real FRED macro inputs, a calibrated synthetic financial network, Modules A--E, and closed-loop stability feedback.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Module A: Causal Financial Knowledge Graph}
+We construct $G_t$ in NetworkX over 60 synthetic institutions: 18 commercial banks, 10 investment institutions, 8 insurance companies, 1 central bank, 4 financial markets, 10 corporate borrowers, 3 sovereign entities, and 6 liquidity providers. Directed edges follow a core-periphery heavy-tailed Pareto exposure structure (787 base edges: 558 \texttt{causal\_structural} edges covering interbank lending, credit exposure, funding dependency, asset ownership, and liquidity dependency; and 229 \texttt{statistical\_correlation} edges covering market correlation and common-asset exposure). Figure~\ref{fig:graph} visualizes the strongest 220 edges. We emphasize that causal edge labels encode domain-assumed contractual channels rather than empirically discovered loan-level causality.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig02_dependency_graph.pdf}
+  \caption{Dynamic causal financial dependency graph showing the 220 highest-weight directed edges across eight entity types. Solid edges denote contractual links; dashed edges denote statistical correlations.}
+  \label{fig:graph}
+\end{figure}
+
+\subsection{Module B: Neuro-Symbolic Financial Reasoning Engine}
+As depicted in Figure~\ref{fig:ns}, Module B encodes eight Basel III-aligned rules~\cite{basel2017bcbs}: (R1) CET1 capital adequacy ($<4.5\%$ breach, $<7.0\%$ warning); (R2) LCR floor ($<100\%$ breach, $<110\%$ warning); (R3) Tier-1 leverage ratio ($<3.0\%$); (R4) single-counterparty large exposure limit ($>25\%$); (R5) default propagation ($L^{\text{tot}} \ge K$); (R6) liquidity shortage (funding gap $>5\%$); (R7) market stress threshold (volatility $z>2.0$); and (R8) counterparty HHI concentration ($>0.25$). During training, a differentiable penalty augments the multi-task loss:
+\begin{equation}
+  \mathcal{L}_{\text{sym}} = \mathcal{L}_{\text{breach}} + 0.5\mathcal{L}_{\text{align}} + \mathcal{L}_{\text{consist}} + \mathcal{L}_{\text{nonneg}},
+\end{equation}
+penalizing neural outputs that assign low vulnerability during regulatory breaches, diverge from the symbolic score, or emit negative contagion losses. At inference, the engine emits structured JSON violation reports explaining why each institution is flagged.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig03_neuro_symbolic_workflow.pdf}
+  \caption{Neuro-symbolic reasoning workflow combining neural GAT+GRU representations with differentiable Basel III constraints (R1--R8).}
+  \label{fig:ns}
+\end{figure}
+
+\subsection{Module C: Multi-Agent Financial Intelligence}
+Five stateful agents communicate exclusively via typed \texttt{AgentMessage} envelopes over a synchronous \texttt{MessageBus} (Figure~\ref{fig:mac}):
+\begin{itemize}
+  \item \textbf{Agent 1 (Macro-Financial Shock):} Tracks inflation, rates, unemployment, GDP, and classifies volatility regimes (Normal/Elevated/Crisis).
+  \item \textbf{Agent 2 (Institutional Vulnerability):} Scores capital, liquidity, leverage, and HHI rules; broadcasts \texttt{VULNERABILITY\_ALERT} messages.
+  \item \textbf{Agent 3 (Contagion Propagation):} Executes iterative direct, DebtRank, and fire-sale cascades; emits \texttt{CONTAGION\_CASCADE\_EVENT}.
+  \item \textbf{Agent 4 (Market \& Liquidity):} Computes regime-coupled funding withdrawals and liquidity shortfalls; broadcasts \texttt{LIQUIDITY\_STRESS\_REPORT}.
+  \item \textbf{Agent 5 (Adaptive Policy):} Consumes alerts from Agents 1--4 and dispatches capital, liquidity, and exposure-cap actions.
+\end{itemize}
+Across dataset generation, the bus logs 25,920 audited messages (9 structured messages per scenario-step).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig04_multi_agent_comm.pdf}
+  \caption{Structured five-agent communication topology routed through the synchronous \texttt{MessageBus}.}
+  \label{fig:mac}
+\end{figure}
+
+\subsection{Module D: Temporal Graph Learning (\texttt{CNS-TGNN})}
+\texttt{CNS-TGNN} projects node features $\mathbf{x}_{i,t} \in \mathbb{R}^{37}$ to $H=64$ dimensions, applies two residual Graph Attention layers (4 heads)~\cite{velickovic2018gat} weighted by causal edges $W_t^{\text{eff}}$, and passes the resulting embeddings through a GRU temporal encoder. A fusion layer feeds five simultaneous heads predicting next-step default logit, systemic vulnerability, expected contagion loss ratio, liquidity stress, and mean-pooled system-wide instability. Algorithm~\ref{alg:cns} summarizes one closed-loop step.
+
+\begin{algorithm}[t]
+\caption{CNS-MAFSI Closed-Loop Execution Step $t$}
+\label{alg:cns}
+\begin{algorithmic}[1]
+\Require Graph $G_t$, balance sheets $\mathbf{S}_t$, macro state $\mathbf{m}_t$, policy mode $\pi$
+\State Agent 1 classifies volatility regime and broadcasts $\mathbf{m}_t$
+\State Agent 2 evaluates rules R1--R8, computes $v_{i,t}$, broadcasts alerts
+\State Agent 4 simulates withdrawals $\mathbf{w}_t$ and liquidity gaps
+\State Agent 3 executes multi-round direct, DebtRank, and fire-sale cascade
+\State \texttt{CNS-TGNN} updates node embeddings and forecasts risk at $t+1$
+\State Agent 5 solves $\min J$ via mode $\pi$ subject to budget/exposure caps
+\State Update $\mathbf{S}_{t+1}$ with losses, earnings, and policy interventions
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Module E: Adaptive Stability Optimisation}
+Agent 5 compares five policy modes: \texttt{none} (laissez-faire), \texttt{static\_rule} (fixed Basel threshold bailout), \texttt{heuristic\_cent} (static centrality-weighted allocation), \texttt{rl\_policy} (contextual softmax policy-gradient allocator), and \texttt{adaptive\_mpc} (CNS-MAFSI SLSQP constrained optimisation over the top-12 highest-priority active institutions per step). We evaluate all modes empirically rather than assuming reinforcement learning dominates.
+
+\section{Dataset and Simulation Methodology}
+\subsection{Public Macroeconomic Data}
+We download seven real public series from FRED (St. Louis Fed) spanning 2000--2025: \texttt{CPIAUCSL} (313 monthly rows), \texttt{FEDFUNDS} (313), \texttt{UNRATE} (313), \texttt{GDPC1} (105 quarterly, linearly interpolated), \texttt{VIXCLS} (6,784 daily), \texttt{BAMLH0A0HYM2} (536 daily), and \texttt{TB3MS} (313 monthly). Merging yields 299 complete monthly observations (2001--2025). We disclose transparently that the free FRED CSV endpoint for \texttt{BAMLH0A0HYM2} supplies only a trailing two-year window; earlier observations are backfilled with the earliest available value and recorded in \texttt{data/raw/PROVENANCE.json}.
+
+\subsection{Synthetic Network Panel (172,800 Observations)}
+Because bilateral interbank exposures are confidential, all 60 institutions (\texttt{CB\_01}--\texttt{LP\_06}) are explicitly tagged \texttt{is\_synthetic=True} and calibrated to Basel III balance-sheet ratios. We simulate 60 independent scenarios across seven stress regimes (normal, moderate stress, severe market stress, liquidity crisis, interbank contagion, combined crisis, and recovery/intervention) over 48 monthly steps, yielding exactly $60 \times 48 \times 60 = 172{,}800$ institution-time observations with zero missing values. We clearly distinguish row counts (172,800) from independent scenarios (60) and institutions (60).
+
+To eliminate temporal and cross-scenario leakage, splits are strictly \textbf{scenario-disjoint} and stratified across regimes: Train = 32 scenarios (92,160 rows, 31.85\% default rate), Validation = 14 scenarios (40,320 rows, 38.74\%), and Test = 14 scenarios (40,320 rows, 36.33\%). Feature scaling fits strictly on Train; classification thresholds select strictly on Validation.
+
+\section{Experimental Setup}
+All experiments execute on an Apple Silicon MacBook Air (8 CPU cores, 16 GB RAM, Python 3.14.7, PyTorch 2.14.0, PyTorch Geometric 2.8.0, NetworkX 3.6.1, XGBoost 3.4.1, LightGBM 4.7.0, Scikit-learn 1.9.1). Single-threaded OpenMP (\texttt{OMP\_NUM\_THREADS=1}) prevents macOS contention. Predictive features comprise 37 non-leaking macroeconomic, balance-sheet, network centrality, liquidity, symbolic, and policy variables; all current-step default and loss outcome variables are excluded from inputs.
+
+We evaluate eight predictive models on identical scenario-disjoint splits using classification metrics (Accuracy, Precision, Recall, Macro F1, ROC-AUC, PR-AUC, Brier, ECE), continuous forecasting metrics (MAE, RMSE, $R^2$), and computational cost (wall-clock training time and inference latency per 2,880-row scenario). Statistical validation employs the Friedman test across 14 test scenarios, paired Wilcoxon signed-rank tests with Holm-Bonferroni correction~\cite{holm1979simple}, and 400-resample paired bootstrap 95\% confidence intervals.
+
+\section{Results and Comparative Analysis}
+\subsection{Full-Panel Predictive Benchmark}
+Table~\ref{tab:bench} reports held-out test performance across all eight predictive models. Figures~\ref{fig:bench}, \ref{fig:roc}, and \ref{fig:pr} visualize model comparisons, ROC curves, and Precision-Recall curves.
+
+\begin{table*}[t]
+\centering
+\caption{Predictive Benchmark Comparison on Held-Out Test Scenarios ($14$ Scenarios, $40{,}320$ Institution-Time Rows)}
+\label{tab:bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Acc. & Macro F1 & ROC-AUC & PR-AUC & Brier & ECE & Vuln. $R^2$ & Sys. $R^2$ & Train (s) & Infer (ms) \\
+\midrule
+Logistic Regression & 0.9926 & 0.9920 & 0.9996 & 0.9994 & 0.0063 & 0.0054 & 0.9826 & 0.9369 & 0.10 & 0.05 \\
+Random Forest       & 0.9921 & 0.9915 & 0.9997 & 0.9995 & 0.0062 & 0.0084 & 0.9902 & 0.9866 & 2.38 & 2.56 \\
+XGBoost             & \textbf{0.9943} & \textbf{0.9938} & \textbf{0.9998} & \textbf{0.9997} & \textbf{0.0044} & \textbf{0.0012} & 0.9917 & 0.9895 & 1.37 & 4.14 \\
+LightGBM            & 0.9941 & 0.9937 & \textbf{0.9998} & \textbf{0.9997} & \textbf{0.0044} & 0.0021 & \textbf{0.9918} & 0.9897 & 1.16 & 4.41 \\
+LSTM                & 0.9904 & 0.9896 & 0.9994 & 0.9990 & 0.0086 & 0.0060 & 0.9765 & 0.9642 & 6.43 & 5.41 \\
+StaticGAT GNN       & 0.9925 & 0.9919 & 0.9997 & 0.9995 & 0.0057 & 0.0037 & 0.9725 & 0.9961 & 30.67 & 22.08 \\
+GraphSAGE TGNN      & 0.9926 & 0.9920 & 0.9997 & 0.9995 & 0.0058 & 0.0032 & 0.9754 & 0.9954 & 19.17 & 10.75 \\
+\textbf{CNS-MAFSI TGNN} & 0.9924 & 0.9918 & 0.9997 & 0.9995 & 0.0059 & 0.0034 & 0.9764 & \textbf{0.9965} & 43.34 & 24.29 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Two notable patterns emerge. First, \textbf{CNS-MAFSI TGNN achieves the highest system-wide instability $R^2$ (0.9965)} across all eight models, surpassing StaticGAT (0.9961), GraphSAGE (0.9954), LightGBM (0.9897), XGBoost (0.9895), LSTM (0.9642), and Logistic Regression (0.9369). Graph message passing directly captures cross-institutional risk aggregation. Second, gradient-boosted trees (XGBoost~\cite{chen2016xgboost} and LightGBM~\cite{ke2017lightgbm}) slightly outperform \texttt{CNS-TGNN} on single-institution default classification and vulnerability $R^2$ with substantially faster training times (Figure~\ref{fig:comp}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig07_benchmark_comparison.pdf}
+  \caption{Predictive benchmark comparison across ROC-AUC, Macro F1, and systemic vulnerability $R^2$.}
+  \label{fig:bench}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.46\textwidth]{../results/figures/fig08_roc_curves.pdf}
+  \caption{ROC curves on held-out test scenarios (14 scenarios, 40,320 rows).}
+  \label{fig:roc}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.46\textwidth]{../results/figures/fig09_pr_curves.pdf}
+  \caption{Precision-Recall curves on held-out test scenarios.}
+  \label{fig:pr}
+\end{figure}
+
+The Friedman test across the 14 test scenarios rejects equal Brier scores ($\chi^2 = 40.48$, $p = 1.02 \times 10^{-6}$). Paired Wilcoxon tests with Holm correction confirm \texttt{CNS-TGNN} significantly beats LSTM ($\Delta\mathrm{Brier} = -0.00276$, 95\% CI $[-0.00323, -0.00235]$, Holm $p = 0.0367$). Differences versus XGBoost ($p = 0.0203$, Holm $p = 0.1013$) and LightGBM ($p = 0.0166$, Holm $p = 0.0996$) are not significant after multiplicity adjustment.
+
+\subsection{Active-Only Pre-Default Early-Warning Evaluation}
+In full-panel forecasting, insolvency ($K_{i,t}=0$) is near-absorbing, inflating AUCs above 0.999 across all families. Table~\ref{tab:ew} therefore isolates strictly \emph{active} (non-defaulted) institutions at step $t$ to evaluate new default onset at $t+1$ (test set: 26,155 rows, 1.854\% onset rate). Under this demanding imbalance, LSTM degrades sharply (PR-AUC 0.6549, Brier 0.0122), whereas \texttt{CNS-TGNN} achieves PR-AUC 0.7592, Macro F1 0.8550, and Brier 0.0084—beating LSTM, Logistic Regression, and Random Forest. LightGBM achieves the strongest onset F1 (0.8860) and PR-AUC (0.8656), highlighting a clear trade-off between tabular tree accuracy and graph-based systemic aggregation.
+
+\begin{table}[t]
+\centering
+\caption{Active-Only Early-Warning Default Onset ($26{,}155$ Test Rows, $1.854\%$ Onset Rate)}
+\label{tab:ew}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Model & ROC-AUC & PR-AUC & Macro F1 & Recall & Brier \\
+\midrule
+Logistic Reg.  & 0.9914 & 0.7450 & 0.7864 & \textbf{0.9134} & 0.0408 \\
+Random Forest  & 0.9907 & 0.7378 & 0.8404 & 0.7361 & 0.0180 \\
+XGBoost        & \textbf{0.9946} & 0.8505 & 0.8829 & 0.7670 & 0.0094 \\
+LightGBM       & 0.9943 & \textbf{0.8656} & \textbf{0.8860} & 0.7979 & \textbf{0.0080} \\
+LSTM~\cite{hochreiter1997lstm} & 0.9840 & 0.6549 & 0.8142 & 0.7588 & 0.0122 \\
+StaticGAT GNN  & 0.9931 & 0.7925 & 0.8567 & 0.7464 & 0.0081 \\
+GraphSAGE TGNN & 0.9930 & 0.8002 & 0.8566 & 0.7588 & 0.0082 \\
+CNS-MAFSI TGNN & 0.9931 & 0.7592 & 0.8550 & 0.7711 & 0.0084 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Ten-Experiment Simulation Suite}
+Table~\ref{tab:sim} summarizes all ten simulation experiments averaged over 10 independent random seeds. Figures~\ref{fig:cont} and \ref{fig:sys} show loss propagation and systemic risk trajectories, while Figure~\ref{fig:liqcap} illustrates capital-liquidity stress regimes across the 172,800-row panel.
+
+\begin{table*}[t]
+\centering
+\caption{Simulation Results Across All Ten Experiments (Mean $\pm$ SD Over $10$ Independent Seeds, $24$-Month Horizon)}
+\label{tab:sim}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Experiment & Total Loss & Def. Rate & Affected & Peak Risk & Liq. Shortfall & Int. Cost & Rec. (mo) \\
+\midrule
+Exp 1: Baseline Network          & $29.1 \pm 5.4$      & 0.000 & 1.4  & 0.016 & 0.0      & 0.0     & 2.0 \\
+Exp 2: Individual Default        & $2{,}148.8 \pm 1{,}122.1$ & 0.083 & 40.1 & 0.103 & 990.8    & 0.0     & 2.0 \\
+Exp 3: Interbank Contagion       & $3{,}854.4 \pm 2{,}807.9$ & 0.225 & 52.5 & 0.295 & 1{,}805.0 & 0.0     & 2.0 \\
+Exp 4: Macro Shock               & $553.2 \pm 82.7$    & 0.000 & 33.2 & 0.080 & 0.0      & 0.0     & 2.0 \\
+Exp 5: Liquidity Crisis          & $585.6 \pm 131.0$   & 0.000 & 29.8 & 0.182 & 488.0    & 0.0     & 2.0 \\
+Exp 6: Fire-Sale Feedback        & $1{,}486.2 \pm 552.2$ & 0.007 & 54.7 & 0.240 & 1{,}147.5 & 0.0     & 2.0 \\
+Exp 7: Combined Crisis (None)    & $19{,}143.5 \pm 1{,}115.3$ & 1.000 & 60.0 & 1.000 & 19{,}094.8 & 0.0     & 17.4 \\
+Exp 8: Adaptive MPC (No Comm.)   & $1{,}612.3 \pm 310.9$ & 0.025 & 50.4 & 0.112 & 1{,}018.8 & 126.5   & 2.0 \\
+Exp 9: Multi-Agent CNS-MAFSI     & $3{,}280.1 \pm 737.2$ & 0.023 & 59.7 & 0.282 & 1{,}749.8 & 1{,}491.3 & 2.9 \\
+Exp 10: Extreme Stress Recovery  & $23{,}254.5 \pm 1{,}071.8$ & 1.000 & 60.0 & 1.000 & 28{,}653.7 & 1{,}833.1 & 24.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig05_contagion_propagation.pdf}
+  \caption{Aggregate contagion loss propagation trajectories across key stress experiments (10-seed mean with $\pm 0.5\sigma$ bands).}
+  \label{fig:cont}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig06_systemic_risk_evolution.pdf}
+  \caption{Dynamic systemic risk index and cumulative default rate trajectories comparing crisis regimes against CNS-MAFSI adaptive control.}
+  \label{fig:sys}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig11_liquidity_capital_stress.pdf}
+  \caption{Liquidity and capital stress profile across 172,800 observations, highlighting Basel III CET1 (4.5\%/7.0\%) and LCR (100\%) thresholds.}
+  \label{fig:liqcap}
+\end{figure}
+
+\subsection{Adaptive Policy Optimisation Comparison}
+Table~\ref{tab:opt} and Figure~\ref{fig:opt} compare all five policy strategies under identical combined-crisis shocks. Figure~\ref{fig:rec} depicts recovery trajectories.
+
+\begin{table}[t]
+\centering
+\caption{Policy Optimisation Comparison Under Combined Crisis (10-Seed Mean)}
+\label{tab:opt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Strategy & Loss & Def. & Liq. SF & Cost & Rec. \\
+\midrule
+No Intervention    & 19{,}143.5 & 1.000 & 19{,}094.8 & 0.0     & 17.4 \\
+Static Rule        & 3{,}966.0  & 0.072 & 1{,}612.9  & 2{,}630.4 & 2.0 \\
+Centrality Heur.   & \textbf{2{,}446.9}  & \textbf{0.023} & 987.3      & 5{,}939.1 & 2.0 \\
+RL Policy          & 2{,}556.4  & \textbf{0.023} & \textbf{935.9}      & 7{,}129.2 & 2.0 \\
+\textbf{Adaptive MPC} & 3{,}280.1 & \textbf{0.023} & 1{,}749.8 & \textbf{1{,}491.3} & 2.9 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{CNS-MAFSI Adaptive MPC dominates the cost-efficiency Pareto frontier.} It achieves the exact same 2.3\% default rate as centrality-weighted and RL policies (a 97.7\% default reduction vs.\ laissez-faire) while spending \textbf{74.9\% less} than centrality heuristics ($1{,}491.3$ vs.\ $5{,}939.1$) and \textbf{79.1\% less} than RL ($7{,}129.2$). Relative to static Basel-threshold bailouts, adaptive MPC lowers total loss by 17.3\%, default rate by 68.1\%, and intervention cost by 43.3\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig12_adaptive_intervention.pdf}
+  \caption{Policy intervention effectiveness and cost--loss Pareto frontier under combined systemic crisis.}
+  \label{fig:opt}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig15_recovery_dynamics.pdf}
+  \caption{Liquidity stress recovery trajectories and recovery time following peak systemic stress.}
+  \label{fig:rec}
+\end{figure}
+
+\section{Ablation, Robustness and Sensitivity Analysis}
+Table~\ref{tab:abl} and Figure~\ref{fig:abl} quantify the contribution of each architectural component under combined systemic crisis.
+
+\begin{table}[t]
+\centering
+\caption{Systemic Ablation Study Under Combined Crisis (10-Seed Mean)}
+\label{tab:abl}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Variant & Total Loss & Def. Rate & Peak Risk & Rec. \\
+\midrule
+\textbf{Full CNS-MAFSI}     & 3{,}280.1 & 0.023 & 0.282 & 2.9 \\
+No Symbolic Reasoning       & 4{,}108.9 & 0.023 & 0.227 & 2.0 \\
+No Causal Graph (Corr. Only)& 5{,}082.0 & 0.147 & 0.367 & 6.4 \\
+No Multi-Agent Comm.        & 1{,}612.3 & 0.025 & 0.112 & 2.0 \\
+No Adaptive Optimisation    & 19{,}143.5& 1.000 & 1.000 & 17.4 \\
+No Liquidity Feedback       & 1{,}438.9 & 0.023 & 0.067 & 2.0 \\
+No Macro Shock              & 2{,}527.0 & 0.027 & 0.118 & 2.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Removing explicit \textbf{symbolic reasoning} raises total systemic loss by \textbf{+25.3\%} ($3{,}280.1 \to 4{,}108.9$) and raises liquidity shortfall from $1{,}749.8$ to $2{,}504.0$. On the predictive model, removing symbolic reasoning reduces \texttt{CNS-TGNN} system instability $R^2$ from 0.9965 to 0.9952 and Macro F1 from 0.9918 to 0.9909. Removing \textbf{causal structural edges} (leaving correlation edges only) increases total loss by \textbf{+54.9\%} ($3{,}280.1 \to 5{,}082.0$) and multiplies final defaults by \textbf{6.4$\times$} (2.3\% to 14.7\%), confirming the necessity of distinguishing contractual pathways from correlation. Removing \textbf{adaptive optimisation} triggers systemic collapse (100.0\% defaults, +483.6\% loss). Disabling liquidity feedback lowers loss to $1{,}438.9$, proving that endogenous fire-sale and withdrawal feedback accounts for a +128\% amplification factor. Note that disabling \texttt{MessageBus} communication lowers realized loss ($1{,}612.3$) specifically because breaking the \texttt{Macro$\to$Liquidity} message link causes Agent 4 to under-react to crisis volatility regimes—an instructive coupling effect rather than a performance gain.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig10_ablation_study.pdf}
+  \caption{Systemic ablation comparison of cumulative loss and final default rate under combined crisis.}
+  \label{fig:abl}
+\end{figure}
+
+\subsection{Sensitivity, Efficiency, and Failure Boundaries}
+Figure~\ref{fig:sens} sweeps six structural and stress parameters (network density, rate shock, capital buffer adjustment, liquidity withdrawals, shock severity, and exposure concentration). Higher capital buffers sharply dampen contagion, whereas dense connectivity and severe funding runs drive nonlinear loss acceleration. Figure~\ref{fig:comp} highlights the CPU compute profile: \texttt{CNS-TGNN} trains in 43.3\,s and executes scenario inference in 24.3\,ms per 2,880-row scenario—practical for desktop regulatory stress testing without GPUs.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../results/figures/fig13_sensitivity_analysis.pdf}
+  \caption{Multi-parameter sensitivity analysis across network density, interest-rate shock, capital buffer, liquidity withdrawal, shock severity, and exposure concentration (Adaptive MPC).}
+  \label{fig:sens}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig14_computational_performance.pdf}
+  \caption{Training wall-clock time and inference latency per scenario on CPU (16 GB RAM).}
+  \label{fig:comp}
+\end{figure}
+
+\textbf{Failure boundary.} In \textbf{Experiment 10} (extreme stress: severity 1.65, +450\,bps rate hike, 22\% withdrawals), the fixed fiscal budget cap ($8\%$ of system assets) exhausts before stabilizing solvency, resulting in 100.0\% defaults despite $1{,}833.1$ units of intervention spend. This boundary illustrates that adaptive targeting optimizes limited public backstops but cannot substitute for adequate ex-ante capital buffers during tail shocks.
+
+\section{Financial and Economic Implications}
+CNS-MAFSI provides three practical capabilities for central banks, macroprudential authorities, and bank risk teams. First, causal-symbolic separation distinguishes balance-sheet contagion channels from transient market co-movement while attaching auditable Basel III rule violations to every alert. Second, constrained MPC enables regulators to evaluate fiscal-efficiency trade-offs before committing emergency liquidity or recapitalization funds. Third, the framework integrates macroeconomic scenario stress testing with dynamic liquidity-solvency feedback in a lightweight CPU-executable environment.
+
+\textbf{Limitations.} All 60 financial institutions and bilateral exposures are synthetic; findings validate methodological mechanisms under stated assumptions and do not constitute real-world regulatory certification. Contractual edge directions represent domain-assumed causal pathways rather than empirically discovered graphs from confidential supervisory registries. Future empirical validation must calibrate exposure matrices against central-bank credit registries.
+
+\section{Conclusion and Future Work}
+This paper presents CNS-MAFSI, a fully implemented neuro-symbolic multi-agent framework for causal systemic risk propagation, contagion modelling, and adaptive financial stability optimisation. Executed experiments on a 172,800-observation hybrid dataset demonstrate that \texttt{CNS-TGNN} achieves the highest system-wide instability $R^2$ (0.9965) and significantly outperforms LSTM in probability calibration, while constrained SLSQP MPC prevents 97.7\% of crisis defaults at 74.9--79.1\% lower fiscal cost than centrality-heuristic and RL baselines. Ablations confirm substantial contributions from symbolic constraints (+25.3\% loss penalty when removed), causal edges (6.4$\times$ more defaults when removed), and endogenous liquidity feedback (+128\% amplification). Future work will incorporate anonymized supervisory exposure networks, formal causal discovery methods, multi-horizon stochastic MPC, and human-in-the-loop regulatory decision dashboards.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

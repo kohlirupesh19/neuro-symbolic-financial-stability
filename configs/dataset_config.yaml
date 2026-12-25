@@ -1,0 +1,60 @@
+# Dataset and Synthetic Financial Network Configuration
+random_seed: 42
+
+network:
+  num_institutions: 60
+  entity_counts:
+    commercial_bank: 18
+    investment_institution: 10
+    insurance_company: 8
+    central_bank: 1
+    financial_market: 4
+    corporate_borrower: 10
+    sovereign_entity: 3
+    liquidity_provider: 6
+  target_density: 0.18
+  core_periphery_prob_core: 0.55
+  core_periphery_prob_mixed: 0.22
+  core_periphery_prob_periphery: 0.06
+
+simulation:
+  num_scenarios: 60
+  time_steps: 48  # Monthly steps (4 years per scenario)
+  # Total institution-time rows = 60 * 48 * 60 = 172,800
+  scenario_regimes:
+    normal: 10
+    moderate_stress: 9
+    severe_market_stress: 9
+    liquidity_crisis: 8
+    interbank_contagion: 8
+    combined_crisis: 8
+    recovery_intervention: 8
+
+splits:
+  train_scenarios: 36  # 103,680 rows
+  val_scenarios: 12    # 34,560 rows
+  test_scenarios: 12   # 34,560 rows
+
+macro_sources:
+  provider: "FRED (Federal Reserve Economic Data, St. Louis Fed)"
+  base_url: "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
+  start_date: "2000-01-01"
+  end_date: "2025-12-31"
+  series:
+    CPIAUCSL: "Consumer Price Index for All Urban Consumers (Monthly, SA)"
+    FEDFUNDS: "Federal Funds Effective Rate (Monthly, %)"
+    UNRATE: "Unemployment Rate (Monthly, %)"
+    GDPC1: "Real Gross Domestic Product (Quarterly, Billions of Chained 2017 Dollars)"
+    VIXCLS: "CBOE Volatility Index (Daily)"
+    BAMLH0A0HYM2: "ICE BofA US High Yield Index Option-Adjusted Spread (Daily, %)"
+    TB3MS: "3-Month Treasury Bill Secondary Market Rate (Monthly, %)"
+
+regulatory_thresholds:
+  cet1_min: 0.045
+  cet1_buffer: 0.070
+  lcr_min: 1.00
+  lcr_warning: 1.10
+  leverage_min: 0.03
+  large_exposure_limit: 0.25
+  market_stress_z_threshold: 2.0
+  concentration_hhi_threshold: 0.25

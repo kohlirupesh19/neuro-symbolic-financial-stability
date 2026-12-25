@@ -1,0 +1,37 @@
+# Experiment & Evaluation Configuration
+random_seeds: [42, 123, 456, 789, 2026]
+bootstrap_resamples: 1000
+significance_alpha: 0.05
+
+simulations:
+  num_eval_seeds: 10
+  horizon_steps: 24
+  experiments:
+    - exp01_baseline_network
+    - exp02_individual_default
+    - exp03_interbank_contagion
+    - exp04_macro_shock
+    - exp05_liquidity_crisis
+    - exp06_fire_sale_feedback
+    - exp07_combined_crisis
+    - exp08_adaptive_intervention
+    - exp09_multi_agent_coordination
+    - exp10_extreme_stress_recovery
+
+ablation_variants:
+  - full_cns_mafsi
+  - no_symbolic_reasoning
+  - no_causal_graph
+  - no_multi_agent_comm
+  - no_temporal_graph
+  - no_adaptive_optimisation
+  - no_liquidity_feedback
+  - no_macro_shock
+
+sensitivity_sweeps:
+  network_density: [0.10, 0.18, 0.28, 0.38]
+  exposure_concentration: [0.15, 0.25, 0.35, 0.50]
+  interest_rate_shock_bps: [0, 150, 300, 500]
+  capital_buffer_pct: [0.05, 0.07, 0.09, 0.12]
+  liquidity_withdrawal_pct: [0.05, 0.15, 0.25, 0.40]
+  shock_severity: [0.5, 1.0, 1.5, 2.0]

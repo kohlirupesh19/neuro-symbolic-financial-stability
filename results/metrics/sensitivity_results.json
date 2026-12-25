@@ -1,0 +1,182 @@
+{
+  "network_density": [
+    {
+      "value": 0.6,
+      "total_loss": 7956.809,
+      "default_rate": 0.2433,
+      "peak_risk": 0.5327,
+      "intervention_cost": 2309.7136
+    },
+    {
+      "value": 1.0,
+      "total_loss": 20043.4245,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2064.5366
+    },
+    {
+      "value": 1.5,
+      "total_loss": 31106.1923,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 1553.553
+    },
+    {
+      "value": 2.0,
+      "total_loss": 37675.0954,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 1234.3441
+    }
+  ],
+  "interest_rate_shock_bps": [
+    {
+      "value": 0,
+      "total_loss": 20147.2559,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2219.4012
+    },
+    {
+      "value": 150,
+      "total_loss": 20110.2177,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2171.2259
+    },
+    {
+      "value": 300,
+      "total_loss": 20141.3374,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2096.3288
+    },
+    {
+      "value": 500,
+      "total_loss": 20246.738,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2136.9544
+    }
+  ],
+  "capital_buffer_adj": [
+    {
+      "value": -0.02,
+      "total_loss": 21362.473,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2046.3549
+    },
+    {
+      "value": 0.0,
+      "total_loss": 20043.4245,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2064.5366
+    },
+    {
+      "value": 0.02,
+      "total_loss": 18865.0487,
+      "default_rate": 0.9967,
+      "peak_risk": 1.0,
+      "intervention_cost": 2567.0408
+    },
+    {
+      "value": 0.05,
+      "total_loss": 6655.1265,
+      "default_rate": 0.21,
+      "peak_risk": 0.5189,
+      "intervention_cost": 2328.2958
+    }
+  ],
+  "liquidity_withdrawal": [
+    {
+      "value": 0.05,
+      "total_loss": 2892.6774,
+      "default_rate": 0.02,
+      "peak_risk": 0.1695,
+      "intervention_cost": 1082.2274
+    },
+    {
+      "value": 0.15,
+      "total_loss": 10135.5151,
+      "default_rate": 0.4467,
+      "peak_risk": 0.623,
+      "intervention_cost": 2307.4798
+    },
+    {
+      "value": 0.25,
+      "total_loss": 23828.795,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 1577.7142
+    },
+    {
+      "value": 0.4,
+      "total_loss": 27396.7692,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 1550.7873
+    }
+  ],
+  "shock_severity": [
+    {
+      "value": 0.5,
+      "total_loss": 1946.69,
+      "default_rate": 0.0167,
+      "peak_risk": 0.1571,
+      "intervention_cost": 761.0813
+    },
+    {
+      "value": 1.0,
+      "total_loss": 3684.6837,
+      "default_rate": 0.0167,
+      "peak_risk": 0.3125,
+      "intervention_cost": 1664.3309
+    },
+    {
+      "value": 1.5,
+      "total_loss": 21371.6385,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2009.387
+    },
+    {
+      "value": 2.0,
+      "total_loss": 24100.2279,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 1705.262
+    }
+  ],
+  "exposure_concentration": [
+    {
+      "value": 1.1,
+      "total_loss": 35948.6872,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 1302.7652
+    },
+    {
+      "value": 1.5,
+      "total_loss": 20043.4245,
+      "default_rate": 1.0,
+      "peak_risk": 1.0,
+      "intervention_cost": 2064.5366
+    },
+    {
+      "value": 2.2,
+      "total_loss": 3971.2546,
+      "default_rate": 0.02,
+      "peak_risk": 0.3728,
+      "intervention_cost": 1943.6874
+    },
+    {
+      "value": 3.2,
+      "total_loss": 3364.634,
+      "default_rate": 0.0167,
+      "peak_risk": 0.3525,
+      "intervention_cost": 1803.1862
+    }
+  ]
+}
