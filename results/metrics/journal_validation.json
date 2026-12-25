@@ -1,0 +1,1083 @@
+{
+  "num_paired_seeds": 20,
+  "seeds": [
+    42,
+    59,
+    76,
+    93,
+    110,
+    127,
+    144,
+    161,
+    178,
+    195,
+    212,
+    229,
+    246,
+    263,
+    280,
+    297,
+    314,
+    331,
+    348,
+    365
+  ],
+  "controlled_comm_ablation": {
+    "full_cns_mafsi": {
+      "total_loss": {
+        "mean": 6262.2679,
+        "sd": 6437.6654,
+        "ci95_low": 3249.3477,
+        "ci95_high": 9275.1881
+      },
+      "default_rate": {
+        "mean": 0.215,
+        "sd": 0.4006,
+        "ci95_low": 0.0275,
+        "ci95_high": 0.4025
+      },
+      "intervention_cost": {
+        "mean": 1804.4815,
+        "sd": 654.7775,
+        "ci95_low": 1498.0362,
+        "ci95_high": 2110.9268
+      },
+      "liquidity_shortfall": {
+        "mean": 4040.1468,
+        "sd": 5013.8451,
+        "ci95_low": 1693.595,
+        "ci95_high": 6386.6985
+      },
+      "peak_risk": {
+        "mean": 0.4255,
+        "sd": 0.2962,
+        "ci95_low": 0.2869,
+        "ci95_high": 0.5642
+      },
+      "budget_violations": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "no_vuln_to_policy": {
+      "total_loss": {
+        "mean": 13130.3777,
+        "sd": 7638.3711,
+        "ci95_low": 9555.51,
+        "ci95_high": 16705.2454
+      },
+      "default_rate": {
+        "mean": 0.6783,
+        "sd": 0.4339,
+        "ci95_low": 0.4752,
+        "ci95_high": 0.8814
+      },
+      "intervention_cost": {
+        "mean": 2914.0068,
+        "sd": 400.6326,
+        "ci95_low": 2726.505,
+        "ci95_high": 3101.5087
+      },
+      "liquidity_shortfall": {
+        "mean": 9793.4827,
+        "sd": 6389.1898,
+        "ci95_low": 6803.2498,
+        "ci95_high": 12783.7155
+      },
+      "peak_risk": {
+        "mean": 0.7806,
+        "sd": 0.3314,
+        "ci95_low": 0.6255,
+        "ci95_high": 0.9357
+      },
+      "budget_violations": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "no_cont_to_policy": {
+      "total_loss": {
+        "mean": 6556.5738,
+        "sd": 6701.402,
+        "ci95_low": 3420.2211,
+        "ci95_high": 9692.9265
+      },
+      "default_rate": {
+        "mean": 0.2267,
+        "sd": 0.3992,
+        "ci95_low": 0.0398,
+        "ci95_high": 0.4135
+      },
+      "intervention_cost": {
+        "mean": 1706.8907,
+        "sd": 540.0121,
+        "ci95_low": 1454.1573,
+        "ci95_high": 1959.6241
+      },
+      "liquidity_shortfall": {
+        "mean": 4572.2327,
+        "sd": 5949.4149,
+        "ci95_low": 1787.8208,
+        "ci95_high": 7356.6446
+      },
+      "peak_risk": {
+        "mean": 0.4385,
+        "sd": 0.2956,
+        "ci95_low": 0.3001,
+        "ci95_high": 0.5768
+      },
+      "budget_violations": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "no_macro_to_policy": {
+      "total_loss": {
+        "mean": 6262.2679,
+        "sd": 6437.6654,
+        "ci95_low": 3249.3477,
+        "ci95_high": 9275.1881
+      },
+      "default_rate": {
+        "mean": 0.215,
+        "sd": 0.4006,
+        "ci95_low": 0.0275,
+        "ci95_high": 0.4025
+      },
+      "intervention_cost": {
+        "mean": 1804.4815,
+        "sd": 654.7775,
+        "ci95_low": 1498.0362,
+        "ci95_high": 2110.9268
+      },
+      "liquidity_shortfall": {
+        "mean": 4040.1468,
+        "sd": 5013.8451,
+        "ci95_low": 1693.595,
+        "ci95_high": 6386.6985
+      },
+      "peak_risk": {
+        "mean": 0.4255,
+        "sd": 0.2962,
+        "ci95_low": 0.2869,
+        "ci95_high": 0.5642
+      },
+      "budget_violations": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "no_policy_comm_all": {
+      "total_loss": {
+        "mean": 14652.467,
+        "sd": 7518.2105,
+        "ci95_low": 11133.8362,
+        "ci95_high": 18171.0978
+      },
+      "default_rate": {
+        "mean": 0.7442,
+        "sd": 0.4279,
+        "ci95_low": 0.5439,
+        "ci95_high": 0.9445
+      },
+      "intervention_cost": {
+        "mean": 2367.158,
+        "sd": 269.9952,
+        "ci95_low": 2240.7963,
+        "ci95_high": 2493.5196
+      },
+      "liquidity_shortfall": {
+        "mean": 11584.2288,
+        "sd": 6638.1783,
+        "ci95_low": 8477.4658,
+        "ci95_high": 14690.9919
+      },
+      "peak_risk": {
+        "mean": 0.8178,
+        "sd": 0.3241,
+        "ci95_low": 0.6661,
+        "ci95_high": 0.9694
+      },
+      "budget_violations": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "broken_macro_to_liq": {
+      "total_loss": {
+        "mean": 1679.9698,
+        "sd": 818.8438,
+        "ci95_low": 1296.7391,
+        "ci95_high": 2063.2004
+      },
+      "default_rate": {
+        "mean": 0.0267,
+        "sd": 0.0212,
+        "ci95_low": 0.0167,
+        "ci95_high": 0.0366
+      },
+      "intervention_cost": {
+        "mean": 1099.7279,
+        "sd": 304.9366,
+        "ci95_low": 957.0132,
+        "ci95_high": 1242.4426
+      },
+      "liquidity_shortfall": {
+        "mean": 970.7086,
+        "sd": 462.538,
+        "ci95_low": 754.2342,
+        "ci95_high": 1187.1831
+      },
+      "peak_risk": {
+        "mean": 0.1289,
+        "sd": 0.0234,
+        "ci95_low": 0.118,
+        "ci95_high": 0.1399
+      },
+      "budget_violations": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    }
+  },
+  "controlled_comm_paired_tests": {
+    "no_vuln_to_policy": {
+      "mean_a": 6262.2679,
+      "sd_a": 6437.6654,
+      "mean_b": 13130.3777,
+      "mean_diff": -6868.1098,
+      "ci95_low": -9715.8414,
+      "ci95_high": -4020.3782,
+      "cohens_d": -1.1287,
+      "wilcoxon_p": 1.9073486328125e-06
+    },
+    "no_cont_to_policy": {
+      "mean_a": 6262.2679,
+      "sd_a": 6437.6654,
+      "mean_b": 6556.5738,
+      "mean_diff": -294.3059,
+      "ci95_low": -580.5484,
+      "ci95_high": -8.0633,
+      "cohens_d": -0.4812,
+      "wilcoxon_p": 0.0004825592041015625
+    },
+    "no_macro_to_policy": {
+      "mean_a": 6262.2679,
+      "sd_a": 6437.6654,
+      "mean_b": 6262.2679,
+      "mean_diff": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "cohens_d": 0.0,
+      "wilcoxon_p": 1.0
+    },
+    "no_policy_comm_all": {
+      "mean_a": 6262.2679,
+      "sd_a": 6437.6654,
+      "mean_b": 14652.467,
+      "mean_diff": -8390.1991,
+      "ci95_low": -11539.9844,
+      "ci95_high": -5240.4137,
+      "cohens_d": -1.2467,
+      "wilcoxon_p": 1.9073486328125e-06
+    },
+    "broken_macro_to_liq": {
+      "mean_a": 6262.2679,
+      "sd_a": 6437.6654,
+      "mean_b": 1679.9698,
+      "mean_diff": 4582.2981,
+      "ci95_low": 1796.9049,
+      "ci95_high": 7367.6914,
+      "cohens_d": 0.7699,
+      "wilcoxon_p": 1.9073486328125e-06
+    }
+  },
+  "topology_robustness": {
+    "core_periphery": {
+      "none": {
+        "total_loss": {
+          "mean": 19580.6488,
+          "sd": 2687.3181,
+          "ci95_low": 18322.9453,
+          "ci95_high": 20838.3524
+        },
+        "default_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "intervention_cost": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "liquidity_shortfall": {
+          "mean": 20005.0478,
+          "sd": 4371.5673,
+          "ci95_low": 17959.0913,
+          "ci95_high": 22051.0043
+        },
+        "peak_risk": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "static_rule": {
+        "total_loss": {
+          "mean": 6132.7788,
+          "sd": 5566.7414,
+          "ci95_low": 3527.4637,
+          "ci95_high": 8738.094
+        },
+        "default_rate": {
+          "mean": 0.2417,
+          "sd": 0.3631,
+          "ci95_low": 0.0717,
+          "ci95_high": 0.4116
+        },
+        "intervention_cost": {
+          "mean": 2784.9103,
+          "sd": 727.1561,
+          "ci95_low": 2444.5908,
+          "ci95_high": 3125.2298
+        },
+        "liquidity_shortfall": {
+          "mean": 3057.3002,
+          "sd": 3985.5674,
+          "ci95_low": 1191.9972,
+          "ci95_high": 4922.6031
+        },
+        "peak_risk": {
+          "mean": 0.3476,
+          "sd": 0.3278,
+          "ci95_low": 0.1942,
+          "ci95_high": 0.501
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "heuristic_cent": {
+        "total_loss": {
+          "mean": 2690.7392,
+          "sd": 1372.2742,
+          "ci95_low": 2048.4951,
+          "ci95_high": 3332.9833
+        },
+        "default_rate": {
+          "mean": 0.0233,
+          "sd": 0.0147,
+          "ci95_low": 0.0164,
+          "ci95_high": 0.0302
+        },
+        "intervention_cost": {
+          "mean": 6064.4388,
+          "sd": 451.4766,
+          "ci95_low": 5853.1412,
+          "ci95_high": 6275.7364
+        },
+        "liquidity_shortfall": {
+          "mean": 1075.6047,
+          "sd": 502.4609,
+          "ci95_low": 840.4457,
+          "ci95_high": 1310.7636
+        },
+        "peak_risk": {
+          "mean": 0.1328,
+          "sd": 0.0135,
+          "ci95_low": 0.1264,
+          "ci95_high": 0.1391
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "rl_policy": {
+        "total_loss": {
+          "mean": 2967.9764,
+          "sd": 1825.6599,
+          "ci95_low": 2113.5412,
+          "ci95_high": 3822.4115
+        },
+        "default_rate": {
+          "mean": 0.0275,
+          "sd": 0.0237,
+          "ci95_low": 0.0164,
+          "ci95_high": 0.0386
+        },
+        "intervention_cost": {
+          "mean": 7267.7415,
+          "sd": 395.5811,
+          "ci95_low": 7082.6038,
+          "ci95_high": 7452.8791
+        },
+        "liquidity_shortfall": {
+          "mean": 1081.8941,
+          "sd": 616.345,
+          "ci95_low": 793.4357,
+          "ci95_high": 1370.3525
+        },
+        "peak_risk": {
+          "mean": 0.1084,
+          "sd": 0.0282,
+          "ci95_low": 0.0952,
+          "ci95_high": 0.1215
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "adaptive_mpc": {
+        "total_loss": {
+          "mean": 6262.2679,
+          "sd": 6437.6654,
+          "ci95_low": 3249.3477,
+          "ci95_high": 9275.1881
+        },
+        "default_rate": {
+          "mean": 0.215,
+          "sd": 0.4006,
+          "ci95_low": 0.0275,
+          "ci95_high": 0.4025
+        },
+        "intervention_cost": {
+          "mean": 1804.4815,
+          "sd": 654.7775,
+          "ci95_low": 1498.0362,
+          "ci95_high": 2110.9268
+        },
+        "liquidity_shortfall": {
+          "mean": 4040.1468,
+          "sd": 5013.8451,
+          "ci95_low": 1693.595,
+          "ci95_high": 6386.6985
+        },
+        "peak_risk": {
+          "mean": 0.4255,
+          "sd": 0.2962,
+          "ci95_low": 0.2869,
+          "ci95_high": 0.5642
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "mpc_vs_static_loss_test": {
+        "mean_a": 6262.2679,
+        "sd_a": 6437.6654,
+        "mean_b": 6132.7788,
+        "mean_diff": 129.4891,
+        "ci95_low": -2348.6505,
+        "ci95_high": 2607.6286,
+        "cohens_d": 0.0245,
+        "wilcoxon_p": 0.956329345703125
+      },
+      "mpc_vs_rl_cost_test": {
+        "mean_a": 1804.4815,
+        "sd_a": 654.7775,
+        "mean_b": 7267.7415,
+        "mean_diff": -5463.2599,
+        "ci95_low": -5647.6493,
+        "ci95_high": -5278.8706,
+        "cohens_d": -13.8668,
+        "wilcoxon_p": 1.9073486328125e-06
+      }
+    },
+    "erdos_renyi": {
+      "none": {
+        "total_loss": {
+          "mean": 16792.9466,
+          "sd": 1787.107,
+          "ci95_low": 15956.5548,
+          "ci95_high": 17629.3384
+        },
+        "default_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "intervention_cost": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "liquidity_shortfall": {
+          "mean": 17426.2417,
+          "sd": 3449.376,
+          "ci95_low": 15811.884,
+          "ci95_high": 19040.5993
+        },
+        "peak_risk": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "static_rule": {
+        "total_loss": {
+          "mean": 4240.1358,
+          "sd": 4069.6785,
+          "ci95_low": 2335.4677,
+          "ci95_high": 6144.804
+        },
+        "default_rate": {
+          "mean": 0.155,
+          "sd": 0.301,
+          "ci95_low": 0.0141,
+          "ci95_high": 0.2959
+        },
+        "intervention_cost": {
+          "mean": 2441.5203,
+          "sd": 351.4302,
+          "ci95_low": 2277.0459,
+          "ci95_high": 2605.9947
+        },
+        "liquidity_shortfall": {
+          "mean": 2072.954,
+          "sd": 2474.2053,
+          "ci95_low": 914.9903,
+          "ci95_high": 3230.9178
+        },
+        "peak_risk": {
+          "mean": 0.2677,
+          "sd": 0.2643,
+          "ci95_low": 0.144,
+          "ci95_high": 0.3914
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "heuristic_cent": {
+        "total_loss": {
+          "mean": 2118.7226,
+          "sd": 695.217,
+          "ci95_low": 1793.351,
+          "ci95_high": 2444.0942
+        },
+        "default_rate": {
+          "mean": 0.0192,
+          "sd": 0.0061,
+          "ci95_low": 0.0163,
+          "ci95_high": 0.022
+        },
+        "intervention_cost": {
+          "mean": 6105.2078,
+          "sd": 336.8301,
+          "ci95_low": 5947.5665,
+          "ci95_high": 6262.8492
+        },
+        "liquidity_shortfall": {
+          "mean": 994.3416,
+          "sd": 300.7465,
+          "ci95_low": 853.5879,
+          "ci95_high": 1135.0953
+        },
+        "peak_risk": {
+          "mean": 0.1265,
+          "sd": 0.0061,
+          "ci95_low": 0.1237,
+          "ci95_high": 0.1294
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "rl_policy": {
+        "total_loss": {
+          "mean": 2382.3124,
+          "sd": 952.929,
+          "ci95_low": 1936.3279,
+          "ci95_high": 2828.2969
+        },
+        "default_rate": {
+          "mean": 0.0233,
+          "sd": 0.0126,
+          "ci95_low": 0.0175,
+          "ci95_high": 0.0292
+        },
+        "intervention_cost": {
+          "mean": 6929.053,
+          "sd": 311.2998,
+          "ci95_low": 6783.3602,
+          "ci95_high": 7074.7457
+        },
+        "liquidity_shortfall": {
+          "mean": 1024.4174,
+          "sd": 372.5931,
+          "ci95_low": 850.0385,
+          "ci95_high": 1198.7963
+        },
+        "peak_risk": {
+          "mean": 0.1094,
+          "sd": 0.0161,
+          "ci95_low": 0.1018,
+          "ci95_high": 0.1169
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "adaptive_mpc": {
+        "total_loss": {
+          "mean": 4285.8201,
+          "sd": 4307.4337,
+          "ci95_low": 2269.8791,
+          "ci95_high": 6301.7612
+        },
+        "default_rate": {
+          "mean": 0.115,
+          "sd": 0.2833,
+          "ci95_low": -0.0176,
+          "ci95_high": 0.2476
+        },
+        "intervention_cost": {
+          "mean": 1364.6153,
+          "sd": 688.5806,
+          "ci95_low": 1042.3496,
+          "ci95_high": 1686.8809
+        },
+        "liquidity_shortfall": {
+          "mean": 2765.4272,
+          "sd": 3120.575,
+          "ci95_low": 1304.9532,
+          "ci95_high": 4225.9013
+        },
+        "peak_risk": {
+          "mean": 0.3542,
+          "sd": 0.2224,
+          "ci95_low": 0.2501,
+          "ci95_high": 0.4583
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "mpc_vs_static_loss_test": {
+        "mean_a": 4285.8201,
+        "sd_a": 4307.4337,
+        "mean_b": 4240.1358,
+        "mean_diff": 45.6843,
+        "ci95_low": -543.4063,
+        "ci95_high": 634.7749,
+        "cohens_d": 0.0363,
+        "wilcoxon_p": 0.40909767150878906
+      },
+      "mpc_vs_rl_cost_test": {
+        "mean_a": 1364.6153,
+        "sd_a": 688.5806,
+        "mean_b": 6929.053,
+        "mean_diff": -5564.4377,
+        "ci95_low": -5904.1942,
+        "ci95_high": -5224.6812,
+        "cohens_d": -7.665,
+        "wilcoxon_p": 1.9073486328125e-06
+      }
+    },
+    "scale_free": {
+      "none": {
+        "total_loss": {
+          "mean": 18633.5985,
+          "sd": 1397.7062,
+          "ci95_low": 17979.4519,
+          "ci95_high": 19287.7451
+        },
+        "default_rate": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "intervention_cost": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "liquidity_shortfall": {
+          "mean": 23017.4306,
+          "sd": 2446.5693,
+          "ci95_low": 21872.4009,
+          "ci95_high": 24162.4602
+        },
+        "peak_risk": {
+          "mean": 1.0,
+          "sd": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "static_rule": {
+        "total_loss": {
+          "mean": 12594.8441,
+          "sd": 5164.9879,
+          "ci95_low": 10177.5553,
+          "ci95_high": 15012.1328
+        },
+        "default_rate": {
+          "mean": 0.755,
+          "sd": 0.3611,
+          "ci95_low": 0.586,
+          "ci95_high": 0.924
+        },
+        "intervention_cost": {
+          "mean": 3125.495,
+          "sd": 534.2373,
+          "ci95_low": 2875.4643,
+          "ci95_high": 3375.5258
+        },
+        "liquidity_shortfall": {
+          "mean": 7573.9658,
+          "sd": 4148.8979,
+          "ci95_low": 5632.2218,
+          "ci95_high": 9515.7098
+        },
+        "peak_risk": {
+          "mean": 0.8055,
+          "sd": 0.3172,
+          "ci95_low": 0.6571,
+          "ci95_high": 0.954
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "heuristic_cent": {
+        "total_loss": {
+          "mean": 2573.4865,
+          "sd": 858.0151,
+          "ci95_low": 2171.9231,
+          "ci95_high": 2975.05
+        },
+        "default_rate": {
+          "mean": 0.0233,
+          "sd": 0.0126,
+          "ci95_low": 0.0175,
+          "ci95_high": 0.0292
+        },
+        "intervention_cost": {
+          "mean": 6194.6828,
+          "sd": 387.0129,
+          "ci95_low": 6013.5552,
+          "ci95_high": 6375.8104
+        },
+        "liquidity_shortfall": {
+          "mean": 1045.5464,
+          "sd": 447.5138,
+          "ci95_low": 836.1035,
+          "ci95_high": 1254.9893
+        },
+        "peak_risk": {
+          "mean": 0.1295,
+          "sd": 0.0102,
+          "ci95_low": 0.1247,
+          "ci95_high": 0.1343
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "rl_policy": {
+        "total_loss": {
+          "mean": 3966.364,
+          "sd": 2088.2159,
+          "ci95_low": 2989.0489,
+          "ci95_high": 4943.6792
+        },
+        "default_rate": {
+          "mean": 0.0567,
+          "sd": 0.0463,
+          "ci95_low": 0.035,
+          "ci95_high": 0.0783
+        },
+        "intervention_cost": {
+          "mean": 7201.2155,
+          "sd": 362.3913,
+          "ci95_low": 7031.6111,
+          "ci95_high": 7370.8198
+        },
+        "liquidity_shortfall": {
+          "mean": 1466.2925,
+          "sd": 819.468,
+          "ci95_low": 1082.7697,
+          "ci95_high": 1849.8154
+        },
+        "peak_risk": {
+          "mean": 0.1441,
+          "sd": 0.0424,
+          "ci95_low": 0.1243,
+          "ci95_high": 0.164
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "adaptive_mpc": {
+        "total_loss": {
+          "mean": 10873.6522,
+          "sd": 6620.941,
+          "ci95_low": 7774.9564,
+          "ci95_high": 13972.348
+        },
+        "default_rate": {
+          "mean": 0.5192,
+          "sd": 0.4438,
+          "ci95_low": 0.3115,
+          "ci95_high": 0.7269
+        },
+        "intervention_cost": {
+          "mean": 2328.9693,
+          "sd": 1106.5289,
+          "ci95_low": 1811.0979,
+          "ci95_high": 2846.8408
+        },
+        "liquidity_shortfall": {
+          "mean": 8339.993,
+          "sd": 6300.3162,
+          "ci95_low": 5391.3543,
+          "ci95_high": 11288.6318
+        },
+        "peak_risk": {
+          "mean": 0.7012,
+          "sd": 0.3414,
+          "ci95_low": 0.5414,
+          "ci95_high": 0.861
+        },
+        "budget_violations": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        }
+      },
+      "mpc_vs_static_loss_test": {
+        "mean_a": 10873.6522,
+        "sd_a": 6620.941,
+        "mean_b": 12594.8441,
+        "mean_diff": -1721.1918,
+        "ci95_low": -3941.1757,
+        "ci95_high": 498.792,
+        "cohens_d": -0.3629,
+        "wilcoxon_p": 0.38837623596191406
+      },
+      "mpc_vs_rl_cost_test": {
+        "mean_a": 2328.9693,
+        "sd_a": 1106.5289,
+        "mean_b": 7201.2155,
+        "mean_diff": -4872.2461,
+        "ci95_low": -5354.8045,
+        "ci95_high": -4389.6878,
+        "cohens_d": -4.7254,
+        "wilcoxon_p": 1.9073486328125e-06
+      }
+    }
+  },
+  "diagnostics": {
+    "hy_spread_backfill_sensitivity": {
+      "with_hy_spread": {
+        "LogisticRegression": {
+          "accuracy": 0.9759510609826038,
+          "precision": 0.42996108949416345,
+          "recall": 0.911340206185567,
+          "macro_f1": 0.7859435209502109,
+          "roc_auc": 0.9914713713709693,
+          "pr_auc": 0.745111234798657,
+          "fpr": 0.022828204129333854,
+          "fnr": 0.088659793814433,
+          "brier": 0.04068495783893735,
+          "ece": 0.06246819191054679,
+          "tp": 442,
+          "fp": 586,
+          "tn": 25084,
+          "fn": 43
+        },
+        "XGBoost": {
+          "accuracy": 0.9910151022748996,
+          "precision": 0.7376425855513308,
+          "recall": 0.8,
+          "macro_f1": 0.8814879441988339,
+          "roc_auc": 0.9945215041024261,
+          "pr_auc": 0.8549618338688956,
+          "fpr": 0.005375925204518893,
+          "fnr": 0.2,
+          "brier": 0.006033607751076524,
+          "ece": 0.0019765207996773715,
+          "tp": 388,
+          "fp": 138,
+          "tn": 25532,
+          "fn": 97
+        },
+        "LightGBM": {
+          "accuracy": 0.9918180080290575,
+          "precision": 0.7737373737373737,
+          "recall": 0.7896907216494845,
+          "macro_f1": 0.8887317755857458,
+          "roc_auc": 0.9946188538909795,
+          "pr_auc": 0.8682573950680197,
+          "fpr": 0.00436306973120374,
+          "fnr": 0.21030927835051547,
+          "brier": 0.008192458880122403,
+          "ece": 0.007896840581134355,
+          "tp": 383,
+          "fp": 112,
+          "tn": 25558,
+          "fn": 102
+        }
+      },
+      "without_hy_spread": {
+        "LogisticRegression": {
+          "accuracy": 0.9770980692028293,
+          "precision": 0.44288577154308617,
+          "recall": 0.911340206185567,
+          "macro_f1": 0.7921519669521144,
+          "roc_auc": 0.991505267089426,
+          "pr_auc": 0.7415059405409252,
+          "fpr": 0.021659524737047138,
+          "fnr": 0.088659793814433,
+          "brier": 0.039483738899081355,
+          "ece": 0.06123097489283172,
+          "tp": 442,
+          "fp": 556,
+          "tn": 25114,
+          "fn": 43
+        },
+        "XGBoost": {
+          "accuracy": 0.9918180080290575,
+          "precision": 0.8017817371937639,
+          "recall": 0.7422680412371134,
+          "macro_f1": 0.8833562876407852,
+          "roc_auc": 0.9946913843027482,
+          "pr_auc": 0.8552289318907413,
+          "fpr": 0.0034670821971172576,
+          "fnr": 0.25773195876288657,
+          "brier": 0.006056454646410896,
+          "ece": 0.002154785223767398,
+          "tp": 360,
+          "fp": 89,
+          "tn": 25581,
+          "fn": 125
+        },
+        "LightGBM": {
+          "accuracy": 0.992200344102466,
+          "precision": 0.8008565310492506,
+          "recall": 0.7711340206185567,
+          "macro_f1": 0.8908710842099993,
+          "roc_auc": 0.9949353210253856,
+          "pr_auc": 0.8621260870154411,
+          "fpr": 0.0036229061160888195,
+          "fnr": 0.2288659793814433,
+          "brier": 0.008376153765803862,
+          "ece": 0.008141179100102132,
+          "tp": 374,
+          "fp": 93,
+          "tn": 25577,
+          "fn": 111
+        }
+      }
+    },
+    "cns_active_early_warning_detail": {
+      "ece": 0.0066,
+      "false_alarm_rate_fpr": 0.00725,
+      "missed_crisis_rate_fnr": 0.22887,
+      "lead_time_detection": {
+        "t_minus_1": {
+          "events": 483,
+          "detected": 372,
+          "detection_rate": 0.7702
+        },
+        "t_minus_2": {
+          "events": 482,
+          "detected": 127,
+          "detection_rate": 0.2635
+        },
+        "t_minus_3": {
+          "events": 478,
+          "detected": 28,
+          "detection_rate": 0.0586
+        },
+        "t_minus_6": {
+          "events": 465,
+          "detected": 4,
+          "detection_rate": 0.0086
+        }
+      }
+    },
+    "instability_index_weight_sensitivity": {
+      "orig_vs_equal_spearman": 0.9956,
+      "orig_vs_solvency_heavy_spearman": 0.9958,
+      "orig_saturated_at_1_pct": 32.851,
+      "equal_saturated_at_1_pct": 30.531,
+      "solv_saturated_at_1_pct": 32.187
+    }
+  }
+}
