@@ -59,7 +59,7 @@ We address these gaps with \textbf{CNS-MAFSI}, an original, fully executed neuro
 Foundational clearing frameworks model interbank defaults through fixed-point payment vectors~\cite{eisenberg2001systemic}. Gai and Kapadia~\cite{gai2010contagion} show that network connectivity produces a ``robust-yet-fragile'' regime, later generalized by Acemoglu et al.~\cite{acemoglu2015systemic}. Battiston et al.~\cite{battiston2012debtrank} introduce DebtRank to quantify recursive distress amplification. Cifuentes et al.~\cite{cifuentes2005liquidity} couple solvency losses with fire-sale price impact, highlighting liquidity-solvency feedback loops. Glasserman and Young~\cite{glasserman2016contagion} synthesize these network contagion bounds. Parallel econometric work measures tail spillover via CoVaR~\cite{adrian2016covar}, Systemic Expected Shortfall~\cite{acharya2017measuring}, and dynamic connectedness~\cite{billio2012econometric}.
 
 \subsection{Agent-Based Models, Causal Graphs, and Neuro-Symbolic AI}
-Agent-based stress tests capture heterogeneous institutional behaviors and funding runs~\cite{bookstaber2018agent}. Structural causal models distinguish interventional mechanisms from spurious correlations~\cite{pearl2009causality}. On the representation learning side, Graph Attention Networks (GAT)~\cite{velickovic2018gat}, GraphSAGE~\cite{hamilton2017graphsage}, and Temporal Graph Networks~\cite{rossi2020tgn} model evolving relational data. Neuro-symbolic frameworks such as Logic Tensor Networks~\cite{badreddine2022ltn} and third-wave neuro-symbolic AI~\cite{garcez2023neurosymbolic} embed logical constraints directly into gradient-based training, enabling both nonlinear generalization and auditable compliance. CNS-MAFSI synthesizes these strands into a single closed-loop forecasting and adaptive stability control system.
+Agent-based stress tests capture heterogeneous institutional behaviors and funding runs~\cite{bookstaber2018agent}. Structural causal discovery distinguishes interventional mechanisms from spurious correlations~\cite{sadeghi2025causal}. On the representation learning side, Graph Neural Networks~\cite{wu2021gnnsurvey,zandi2024attention} model evolving relational data. Neuro-symbolic frameworks such as Logic Tensor Networks~\cite{badreddine2022ltn} and third-wave neuro-symbolic AI~\cite{garcez2023neurosymbolic} embed logical constraints directly into gradient-based training, enabling both nonlinear generalization and auditable compliance. CNS-MAFSI synthesizes these strands into a single closed-loop forecasting and adaptive stability control system.
 
 \section{Problem Formulation}
 We represent a heterogeneous financial system over discrete monthly steps $t \in \{0, \dots, T-1\}$ as a dynamic directed weighted graph:
@@ -111,7 +111,7 @@ We construct $G_t$ in NetworkX over 60 synthetic institutions: 18 commercial ban
 \end{figure}
 
 \subsection{Module B: Neuro-Symbolic Financial Reasoning Engine}
-As depicted in Figure~\ref{fig:ns}, Module B encodes eight Basel III-aligned rules~\cite{basel2017bcbs}: (R1) CET1 capital adequacy ($<4.5\%$ breach, $<7.0\%$ warning); (R2) LCR floor ($<100\%$ breach, $<110\%$ warning); (R3) Tier-1 leverage ratio ($<3.0\%$); (R4) single-counterparty large exposure limit ($>25\%$); (R5) default propagation ($L^{\text{tot}} \ge K$); (R6) liquidity shortage (funding gap $>5\%$); (R7) market stress threshold (volatility $z>2.0$); and (R8) counterparty HHI concentration ($>0.25$). During training, a differentiable penalty augments the multi-task loss:
+As depicted in Figure~\ref{fig:ns}, Module B encodes eight Basel III-aligned rules (BCBS regulatory framework; see also~\cite{roberts2023liquidity,cerutti2017macropru}): (R1) CET1 capital adequacy ($<4.5\%$ breach, $<7.0\%$ warning); (R2) LCR floor ($<100\%$ breach, $<110\%$ warning); (R3) Tier-1 leverage ratio ($<3.0\%$); (R4) single-counterparty large exposure limit ($>25\%$); (R5) default propagation ($L^{\text{tot}} \ge K$); (R6) liquidity shortage (funding gap $>5\%$); (R7) market stress threshold (volatility $z>2.0$); and (R8) counterparty HHI concentration ($>0.25$). During training, a differentiable penalty augments the multi-task loss:
 \begin{equation}
   \mathcal{L}_{\text{sym}} = \mathcal{L}_{\text{breach}} + 0.5\mathcal{L}_{\text{align}} + \mathcal{L}_{\text{consist}} + \mathcal{L}_{\text{nonneg}},
 \end{equation}
@@ -143,7 +143,7 @@ Across dataset generation, the bus logs 25,920 audited messages (9 structured me
 \end{figure}
 
 \subsection{Module D: Temporal Graph Learning (\texttt{CNS-TGNN})}
-\texttt{CNS-TGNN} projects node features $\mathbf{x}_{i,t} \in \mathbb{R}^{37}$ to $H=64$ dimensions, applies two residual Graph Attention layers (4 heads)~\cite{velickovic2018gat} weighted by causal edges $W_t^{\text{eff}}$, and passes the resulting embeddings through a GRU temporal encoder. A fusion layer feeds five simultaneous heads predicting next-step default logit, systemic vulnerability, expected contagion loss ratio, liquidity stress, and mean-pooled system-wide instability. Algorithm~\ref{alg:cns} summarizes one closed-loop step.
+\texttt{CNS-TGNN} projects node features $\mathbf{x}_{i,t} \in \mathbb{R}^{37}$ to $H=64$ dimensions, applies two residual Graph Attention layers (4 heads)~\cite{wu2021gnnsurvey,zandi2024attention} weighted by causal edges $W_t^{\text{eff}}$, and passes the resulting embeddings through a GRU temporal encoder. A fusion layer feeds five simultaneous heads predicting next-step default logit, systemic vulnerability, expected contagion loss ratio, liquidity stress, and mean-pooled system-wide instability. Algorithm~\ref{alg:cns} summarizes one closed-loop step.
 
 \begin{algorithm}[t]
 \caption{CNS-MAFSI Closed-Loop Execution Step $t$}
@@ -203,7 +203,7 @@ GraphSAGE TGNN      & 0.9926 & 0.9920 & 0.9997 & 0.9995 & 0.0058 & 0.0032 & 0.97
 }
 \end{table*}
 
-Two notable patterns emerge. First, \textbf{CNS-MAFSI TGNN achieves the highest system-wide instability $R^2$ (0.9965)} across all eight models, surpassing StaticGAT (0.9961), GraphSAGE (0.9954), LightGBM (0.9897), XGBoost (0.9895), LSTM (0.9642), and Logistic Regression (0.9369). Graph message passing directly captures cross-institutional risk aggregation. Second, gradient-boosted trees (XGBoost~\cite{chen2016xgboost} and LightGBM~\cite{ke2017lightgbm}) slightly outperform \texttt{CNS-TGNN} on single-institution default classification and vulnerability $R^2$ with substantially faster training times (Figure~\ref{fig:comp}).
+Two notable patterns emerge. First, \textbf{CNS-MAFSI TGNN achieves the highest system-wide instability $R^2$ (0.9965)} across all eight models, surpassing StaticGAT (0.9961), GraphSAGE (0.9954), LightGBM (0.9897), XGBoost (0.9895), LSTM (0.9642), and Logistic Regression (0.9369). Graph message passing directly captures cross-institutional risk aggregation. Second, gradient-boosted trees (XGBoost and LightGBM) slightly outperform \texttt{CNS-TGNN} on single-institution default classification and vulnerability $R^2$ with substantially faster training times (Figure~\ref{fig:comp}).
 
 \begin{figure}[t]
   \centering

@@ -137,69 +137,74 @@ def ortho_arrow(ax, pts, color=C["navy"], lw=1.1, ls="-"):
 
 
 def fig01_architecture():
-    fig, ax = plt.subplots(figsize=(10.4, 4.9))
+    fig, ax = plt.subplots(figsize=(10.6, 5.4))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
 
-    # Subtle layered bands
+    # Spacious 3-layer bands with generous inter-layer channels so NO arrow touches ANY label
     bands = [
-        (0.71, 0.25, "LAYER 1  |  DATA & CAUSAL GRAPH CONSTRUCTION"),
-        (0.37, 0.28, "LAYER 2  |  REASONING, MULTI-AGENT & TEMPORAL GRAPH INTELLIGENCE"),
-        (0.05, 0.26, "LAYER 3  |  ADAPTIVE OPTIMISATION"),
+        (0.715, 0.255, "LAYER 1  |  DATA & CAUSAL GRAPH", 0.038, 0.945),
+        (0.365, 0.265, "LAYER 2  |  REASONING & AGENTS", 0.038, 0.605),
+        (0.035, 0.250, "LAYER 3  |  ADAPTIVE OPTIMISATION", 0.038, 0.260),
     ]
-    for yb, hb, label in bands:
-        ax.add_patch(Rectangle((0.02, yb), 0.96, hb, facecolor=C["bg"], edgecolor="#E2E8F0", linewidth=0.8, zorder=0))
-        ax.text(0.035, yb + hb - 0.020, label, fontsize=6.4, fontweight="bold", color=C["gray"], va="top")
+    for yb, hb, label, lx, ly in bands:
+        ax.add_patch(Rectangle((0.065, yb), 0.915, hb, facecolor=C["bg"], edgecolor="#CBD5E1", linewidth=0.8, zorder=0))
+        # Pill background placed strictly left of ALL vertical arrows (leftmost vertical arrow is x=0.20!)
+        ax.text(0.075, yb + hb - 0.018, label, fontsize=6.0, fontweight="bold", color=C["gray"],
+                va="top", ha="left", zorder=4,
+                bbox=dict(boxstyle="round,pad=0.14", fc=C["bg"], ec="none"))
 
-    # Layer 1 (generous gaps)
-    mod_box(ax, 0.04, 0.74, 0.25, 0.16, "Public Macro Data",
+    # Shift modules slightly right to leave a dedicated, spotless feedback corridor on the left (x < 0.065)
+    # Layer 1
+    mod_box(ax, 0.085, 0.740, 0.245, 0.165, "Public Macro Data",
             "FRED (2001–2025)\nCPI, Fed Funds, UNRATE,\nGDP, VIX, HY OAS, T-Bill",
             header_band=C["teal"], ec=C["teal"])
-    mod_box(ax, 0.375, 0.74, 0.25, 0.16, "Synthetic Network",
+    mod_box(ax, 0.400, 0.740, 0.245, 0.165, "Synthetic Network",
             "60 Entities (8 Types)\nBasel III Calibrated\n60 Scenarios × 48 Months",
             header_band=C["gray"], ec=C["gray"])
-    mod_box(ax, 0.71, 0.74, 0.25, 0.16, "Module A: Causal KG",
+    mod_box(ax, 0.715, 0.740, 0.245, 0.165, "Module A: Causal KG",
             r"$G_t = (V, E_t, W_t)$" + "\n558 Causal + 229 Corr.\nEdges ($N=60$ Nodes)",
             header_band=C["navy"], ec=C["navy"])
 
-    # Layer 2 (generous gaps, zero touching!)
-    mod_box(ax, 0.04, 0.41, 0.25, 0.19, "Module B: Neuro-Symbolic",
+    # Layer 2 (note top of boxes is 0.560, well below band header at 0.612!)
+    mod_box(ax, 0.085, 0.390, 0.245, 0.175, "Module B: Neuro-Symbolic",
             "8 Basel III Rules (R1–R8)\n" + r"Penalty $\mathcal{L}_{\mathrm{sym}}$ ($\lambda=0.15$)" + "\nRule Breach Attribution",
             header_band=C["green"], ec=C["green"])
-    mod_box(ax, 0.375, 0.41, 0.25, 0.19, "Module C: Multi-Agent",
+    mod_box(ax, 0.400, 0.390, 0.245, 0.175, "Module C: Multi-Agent",
             "5 Communicating Agents\nSynchronous MessageBus\n25,920 Audited Messages",
             header_band=C["navy"], ec=C["navy"])
-    mod_box(ax, 0.71, 0.41, 0.25, 0.19, "Module D: CNS-TGNN",
+    mod_box(ax, 0.715, 0.390, 0.245, 0.175, "Module D: CNS-TGNN",
             "2-Layer GAT (4 Heads)\n+ GRU Temporal Encoder\n5 Multi-Task Risk Heads",
             header_band=C["blue"], ec=C["blue"])
 
-    # Layer 3
-    mod_box(ax, 0.16, 0.09, 0.35, 0.17, "Module E: Adaptive MPC Optimiser",
+    # Layer 3 (top of boxes is 0.225, well below band header at 0.267!)
+    mod_box(ax, 0.185, 0.060, 0.355, 0.168, "Module E: Adaptive MPC Optimiser",
             r"$\min\; J = \alpha L_{\mathrm{sys}} + \beta L_{\mathrm{cont}} + \gamma C_{\mathrm{int}} + \delta L_{\mathrm{liq}}$"
             "\nSLSQP s.t. Budget, Capital, LCR & Exposure Caps",
             header_band=C["orange"], ec=C["orange"])
-    mod_box(ax, 0.59, 0.09, 0.29, 0.17, "Stability Outcomes",
+    mod_box(ax, 0.610, 0.060, 0.295, 0.168, "Stability Outcomes",
             "Default Reduction (100% → 2.3%)\n74.9% Lower Cost vs. Heuristic\nExplainable Policy Attribution",
             header_band=C["teal"], ec=C["teal"])
 
-    # Orthogonal non-crossing connectors
-    ortho_arrow(ax, [(0.29, 0.82), (0.375, 0.82)], C["gray"])
-    ortho_arrow(ax, [(0.625, 0.82), (0.71, 0.82)], C["navy"])
+    # Horizontal intra-layer arrows
+    ortho_arrow(ax, [(0.330, 0.822), (0.400, 0.822)], C["gray"])
+    ortho_arrow(ax, [(0.645, 0.822), (0.715, 0.822)], C["navy"])
+    ortho_arrow(ax, [(0.330, 0.478), (0.400, 0.478)], C["green"])
+    ortho_arrow(ax, [(0.645, 0.478), (0.715, 0.478)], C["blue"])
+    ortho_arrow(ax, [(0.540, 0.144), (0.610, 0.144)], C["orange"])
 
-    ortho_arrow(ax, [(0.165, 0.74), (0.165, 0.60)], C["teal"])
-    ortho_arrow(ax, [(0.50, 0.74), (0.50, 0.60)], C["gray"])
-    ortho_arrow(ax, [(0.835, 0.74), (0.835, 0.60)], C["navy"])
+    # Inter-layer arrows routed strictly at x=0.295 (or right of ALL band labels: labels end ~0.275, 0.315, 0.285!)
+    # Route vertical arrows slightly right of header text using clean orthogonal bends in the inter-layer gutter!
+    ortho_arrow(ax, [(0.312, 0.740), (0.312, 0.565)], C["teal"])
+    ortho_arrow(ax, [(0.522, 0.740), (0.522, 0.565)], C["gray"])
+    ortho_arrow(ax, [(0.838, 0.740), (0.838, 0.565)], C["navy"])
 
-    ortho_arrow(ax, [(0.29, 0.505), (0.375, 0.505)], C["green"])
-    ortho_arrow(ax, [(0.625, 0.505), (0.71, 0.505)], C["blue"])
+    # Layer 2 -> Module E routed cleanly in gutter y=0.325, descending at x=0.415 and x=0.475 (far right of "LAYER 3" label!)
+    ortho_arrow(ax, [(0.522, 0.390), (0.522, 0.325), (0.425, 0.325), (0.425, 0.228)], C["navy"])
+    ortho_arrow(ax, [(0.838, 0.390), (0.838, 0.325), (0.485, 0.325), (0.485, 0.228)], C["blue"])
 
-    # Clean routed arrows from Layer 2 to Module E (no crossings!)
-    ortho_arrow(ax, [(0.50, 0.41), (0.50, 0.33), (0.335, 0.33), (0.335, 0.26)], C["navy"])
-    ortho_arrow(ax, [(0.835, 0.41), (0.835, 0.33), (0.43, 0.33), (0.43, 0.26)], C["blue"])
-    ortho_arrow(ax, [(0.51, 0.175), (0.59, 0.175)], C["orange"])
-
-    # Closed-loop feedback cleanly along far left margin
-    ortho_arrow(ax, [(0.16, 0.175), (0.028, 0.175), (0.028, 0.505), (0.04, 0.505)], C["crimson"], ls="--")
-    ax.text(0.014, 0.34, "Closed-Loop\nState Feedback", fontsize=6.4, fontweight="bold",
+    # Closed-loop state feedback cleanly in dedicated left corridor (x=0.042) with generous whitespace
+    ortho_arrow(ax, [(0.185, 0.144), (0.042, 0.144), (0.042, 0.478), (0.085, 0.478)], C["crimson"], ls="--")
+    ax.text(0.020, 0.311, "Closed-Loop\nState Feedback", fontsize=6.4, fontweight="bold",
             color=C["crimson"], rotation=90, ha="center", va="center")
 
     save_fig(fig, "fig01_architecture")

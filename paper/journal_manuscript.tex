@@ -76,6 +76,12 @@ Study & Objective & Methodology & Network / Data & Limitation vs.\ CNS-MAFSI \\
 \citet{garcez2023neurosymbolic} & Neuro-symbolic AI synthesis & Hybrid logic + DL review & Survey / conceptual & No financial contagion engine \\
 \citet{zandi2024attention} & Loan default prediction & Dynamic multilayer GAT & Real credit networks & Predictive only; no policy MPC \\
 \citet{franch2024temporal} & Temporal contagion & Time-varying network analysis & Empirical interbank & No neuro-symbolic constraints or control \\
+\citet{pang2023firesales} & Fire-sale risk mitigation & Partial-info fire-sale model & Interbank portfolios & No learned temporal graph forecaster \\
+\citet{roberts2023liquidity} & Liquidity regulation (LCR) & Empirical bank lending study & US commercial banks & Empirical policy effect; no multi-agent MPC \\
+\citet{sadeghi2025causal} & Nonstationary causal discovery & Constraint-based causal graph & Time-series systems & General discovery; no balance-sheet clearing \\
+\citet{wu2021gnnsurvey} & GNN methodology survey & Graph learning taxonomy & Multi-domain survey & General survey; no systemic-risk MPC \\
+\citet{galema2021cb} & Central bank intervention & Corporate bond purchases & Eurozone market data & Single policy tool; no multi-agent control \\
+\citet{cerutti2017macropru} & Macroprudential regulation & Cross-country panel analysis & International banking & Aggregate policy; no institution-level cascade \\
 \textbf{CNS-MAFSI (Ours)} & \textbf{Causal forecasting \& control} & \textbf{Causal KG + Rules + 5 Agents + TGNN + MPC} & \textbf{Real FRED + 172.8k synthetic panel} & \textbf{Synthetic exposures; assumed causal edges} \\
 \bottomrule
 \end{tabular}%
@@ -154,7 +160,7 @@ Figure~\ref{fig:graph} displays the concentric core--mid--periphery graph ($N=60
 \end{figure}
 
 \subsection{Module B: Neuro-Symbolic Reasoning Engine}
-Table~\ref{tab:rules} formalizes all eight rules, distinguishing official Basel III minimum standards \citep{basel2017bcbs} from internal heuristic thresholds. Figure~\ref{fig:ns} illustrates dual training ($\mathcal{L} = \mathcal{L}_{\text{task}} + \lambda\mathcal{L}_{\text{sym}}$, $\lambda=0.15$) and inference audit pathways.
+Table~\ref{tab:rules} formalizes all eight rules, distinguishing official Basel III minimum standards (BCBS primary regulatory document, separate from peer-reviewed journal references; see also \citet{roberts2023liquidity,cerutti2017macropru}) from internal heuristic thresholds. Figure~\ref{fig:ns} illustrates dual training ($\mathcal{L} = \mathcal{L}_{\text{task}} + \lambda\mathcal{L}_{\text{sym}}$, $\lambda=0.15$) and inference audit pathways grounded in differentiable logic \citep{badreddine2022ltn,garcez2023neurosymbolic}.
 
 \begin{table}[h]
 \centering
@@ -196,7 +202,7 @@ All five agents communicate exclusively via typed JSON envelopes over a synchron
 \end{figure}
 
 \subsection{Module D (\texttt{CNS-TGNN}) and Module E (Adaptive MPC)}
-\texttt{CNS-TGNN} combines two residual 4-head Graph Attention layers \citep{velickovic2018gat} over $W_t^{\text{eff}}$ with a GRU temporal encoder ($H=64$) and five simultaneous prediction heads (next-step default logit, vulnerability, contagion loss ratio, liquidity stress, and mean-pooled system-wide instability). Module E solves the receding-horizon constrained optimisation over the top-$K=12$ highest-priority active institutions using SLSQP:
+\texttt{CNS-TGNN} combines two residual 4-head Graph Attention layers \citep{wu2021gnnsurvey,zandi2024attention} over $W_t^{\text{eff}}$ with a GRU temporal encoder ($H=64$) and five simultaneous prediction heads (next-step default logit, vulnerability, contagion loss ratio, liquidity stress, and mean-pooled system-wide instability). Module E complements central-bank intervention mechanisms \citep{galema2021cb} by solving receding-horizon constrained optimisation over the top-$K=12$ highest-priority active institutions using SLSQP:
 \begin{equation}
   \min_{(\mathbf{u}^K,\mathbf{u}^H)\in\mathcal{F}_t} \; J = \alpha L_{\text{systemic}} + \beta L_{\text{contagion}} + \gamma C_{\text{intervention}} + \delta L_{\text{liquidity}},
 \end{equation}
@@ -208,7 +214,7 @@ Seven real FRED series (2000--2025) were retrieved directly via CSV endpoints: \
 Calibrated against these macro series and Basel III ratios, we generate 60 synthetic institutions over 48 monthly steps across 60 scenarios spanning seven stress regimes ($60\times 48\times 60 = 172{,}800$ rows, zero missing values). All institutions carry \texttt{is\_synthetic=True}. Splits are strictly \textbf{scenario-disjoint}: Train = 32 scenarios (92,160 rows), Validation = 14 scenarios (40,320 rows), Test = 14 scenarios (40,320 rows). Feature scalers fit strictly on Train; decision thresholds select strictly on Validation.
 
 \section{Experimental Design and Baselines}
-Experiments execute on CPU (Apple Silicon, 8 cores, 16 GB RAM, Python 3.14.7, PyTorch 2.14.0, PyTorch Geometric 2.8.0, XGBoost 3.4.1, LightGBM 4.7.0, \texttt{OMP\_NUM\_THREADS=1}). Eight predictive baselines share identical 37 non-leaking features (all current-step default and loss outcomes excluded). Policy comparisons evaluate \texttt{none}, \texttt{static\_rule}, \texttt{heuristic\_cent}, \texttt{rl\_policy}, and \texttt{adaptive\_mpc} on paired random seeds across both 10-seed conference baseline and expanded 20-seed three-topology robustness suites.
+Experiments execute on CPU (Apple Silicon, 8 cores, 16 GB RAM, Python 3.14.7, PyTorch 2.14.0, PyTorch Geometric 2.8.0, XGBoost 3.4.1, LightGBM 4.7.0, \texttt{OMP\_NUM\_THREADS=1}). Eight predictive baselines—including Random Forest \citep{breiman2001rf} and LSTM \citep{hochreiter1997lstm}—share identical 37 non-leaking features (all current-step default and loss outcomes excluded). Policy comparisons evaluate \texttt{none}, \texttt{static\_rule}, \texttt{heuristic\_cent}, \texttt{rl\_policy}, and \texttt{adaptive\_mpc} on paired random seeds across both 10-seed conference baseline and expanded 20-seed three-topology robustness suites.
 
 \section{Results and Comparative Analysis}
 \subsection{RQ1: Full-Panel and Active-Only Early-Warning Forecasting}
@@ -395,7 +401,7 @@ For central banks and forecasting teams, CNS-MAFSI yields three practical insigh
 \textbf{Limitations.} All 60 institutions and bilateral exposures are synthetic; results validate mechanisms under stated assumptions rather than real-world regulatory effectiveness. Contractual edges encode domain assumptions, not discovered loan-level causality. Nearly 92.3\% of monthly \texttt{hy\_spread} values are backfilled (though ablation confirms negligible impact: $\Delta\text{PR-AUC}=0.0062$). Roughly one-third of crisis rows saturate $\mathrm{SI}_t$ at 1.0. Extreme tail stress (Experiment 10: severity 1.65, +450\,bps) overwhelms the 8\% fiscal budget cap (100\% defaults).
 
 \section{Discussion and Conclusion}
-CNS-MAFSI integrates causal knowledge graphs, neuro-symbolic Basel III constraints, five communicating agents, temporal graph learning, and constrained MPC into a transparent, reproducible research platform. Verified experiments across 172,800 hybrid observations and 20-seed multi-topology stress tests demonstrate clear strengths (\texttt{CNS-TGNN} \#1 in system-wide instability forecasting, statistically significant calibration gains over LSTM, 109.7\% loss increase when severing vulnerability alerts, zero constraint violations) alongside honest boundaries (tabular GBDTs lead single-institution onset, short 1-month lead time, MPC variance on scale-free hubs). Future work will calibrate bilateral graphs on anonymized supervisory registries, train multi-horizon temporal GNNs ($t+3, t+6$), and investigate adaptive risk-averse MPC weights $\gamma_t$.
+Recent studies advance contagion and fire-sale modelling under partial information \citep{pang2023firesales}, dynamic temporal networks \citep{franch2024temporal}, and nonstationary causal time-series discovery \citep{sadeghi2025causal}. CNS-MAFSI builds on these foundations within a transparent, reproducible research platform. Verified experiments across 172,800 hybrid observations and 20-seed multi-topology stress tests demonstrate clear strengths (\texttt{CNS-TGNN} \#1 in system-wide instability forecasting, statistically significant calibration gains over LSTM, 109.7\% loss increase when severing vulnerability alerts, zero constraint violations) alongside honest boundaries (tabular GBDTs lead single-institution onset, short 1-month lead time, MPC variance on scale-free hubs). Future work will calibrate bilateral graphs on anonymized supervisory registries, train multi-horizon temporal GNNs ($t+3, t+6$), and investigate adaptive risk-averse MPC weights $\gamma_t$.
 
 \section*{Declarations}
 \textbf{Data Availability:} Public FRED source CSVs, provenance metadata, synthetic institution/edge tables, and generation scripts are openly archived at \url{https://github.com/kohlirupesh19/neuro-symbolic-financial-stability}.\\
