@@ -106,7 +106,7 @@ We construct $G_t$ in NetworkX over 60 synthetic institutions: 18 commercial ban
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.48\textwidth]{../results/figures/fig02_dependency_graph.pdf}
-  \caption{Dynamic causal financial dependency graph showing the 220 highest-weight directed edges across eight entity types. Solid edges denote contractual links; dashed edges denote statistical correlations.}
+  \caption{Concentric core--mid--periphery causal financial dependency graph displaying the 180 highest-weight directed edges across eight entity types. Solid navy edges denote contractual links (558 total); dashed gray edges denote statistical correlations (229 total).}
   \label{fig:graph}
 \end{figure}
 
@@ -214,15 +214,15 @@ Two notable patterns emerge. First, \textbf{CNS-MAFSI TGNN achieves the highest 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.46\textwidth]{../results/figures/fig08_roc_curves.pdf}
-  \caption{ROC curves on held-out test scenarios (14 scenarios, 40,320 rows).}
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig08_roc_curves.pdf}
+  \caption{Active-only early-warning ROC curves for next-step default onset ($26{,}155$ held-out active rows, $1.854\%$ onset rate), with a zoomed low-FPR inset.}
   \label{fig:roc}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.46\textwidth]{../results/figures/fig09_pr_curves.pdf}
-  \caption{Precision-Recall curves on held-out test scenarios.}
+  \includegraphics[width=0.48\textwidth]{../results/figures/fig09_pr_curves.pdf}
+  \caption{Active-only early-warning Precision--Recall curves for next-step default onset across all eight models, benchmarked against the no-skill base rate ($0.019$).}
   \label{fig:pr}
 \end{figure}
 
